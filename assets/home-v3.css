@@ -1,0 +1,43 @@
+/* Identidad profesional V3: página de inicio únicamente. */
+.home-v3{--paper:#f2f1eb;--ink:#172321;--soft:#45574f;--line:#cbd3cb;--white:#fffefa;color-scheme:light;background:var(--paper);color:var(--ink)}
+.home-v3 .masthead{background:#172321;border-color:#35483e;color-scheme:dark}
+.home-v3 .masthead nav{gap:clamp(12px,2vw,24px)}
+.home-v3 .hero-nature{min-height:570px;color-scheme:dark;background-image:linear-gradient(90deg,rgba(8,20,18,.96),rgba(9,25,22,.84) 48%,rgba(12,29,23,.30) 100%),linear-gradient(0deg,rgba(8,20,18,.75),transparent 40%),url('https://raw.githubusercontent.com/jotappeio/sitio-web-jotappe/main/assets/hero-bg.jpg')}
+.home-v3 .hero-layout{min-height:570px;padding-top:56px;padding-bottom:88px}
+.home-v3 .hero-copy{max-width:660px}
+.home-v3 .hero h1{font-size:clamp(2.35rem,5vw,4rem);font-weight:400;letter-spacing:-.025em;line-height:1.08;margin:24px 0 22px;color:#f2f1eb}
+.home-v3 .hero-statement{font-size:clamp(1.45rem,2.6vw,2.15rem);font-weight:600;line-height:1.25;max-width:560px;color:#d6e4d3}
+.home-v3 .hero-summary,.home-v3 .hero-method{font-size:1rem;line-height:1.65;color:#e0e8e1;max-width:560px;margin-top:15px}
+.home-v3 .hero-actions{margin-top:25px}
+.home-v3 .intro-strip{border-color:#cbd3cb;color:#45574f}
+.home-v3 .intro-strip span:first-child{color:#765b3b}
+.home-v3 .section-index,.home-v3 .project-type{color:#4b695c}
+.home-v3 .profile-body .large-copy{color:#172321}
+.home-v3 .areas-section{background:#293b35;color:#f2f1eb;color-scheme:dark}
+.home-v3 .areas-section .section-index{color:#d3b575}
+.home-v3 .areas-section .section-heading>p{color:#d6e0d6}
+.home-v3 .bento{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:14px}
+.home-v3 .area-card{grid-row:auto;min-height:240px;gap:25px;padding:26px}
+.home-v3 .area-card h3{font-family:'DM Sans',system-ui,sans-serif;font-size:clamp(1.25rem,2vw,1.65rem);font-weight:600;line-height:1.2;letter-spacing:-.025em}
+.home-v3 .area-card p{font-size:.97rem;line-height:1.6}
+.home-v3 .experience-list,.home-v3 .experience-list article{border-color:#cbd3cb}
+.home-v3 .date,.home-v3 .education-item>span{color:#465f53}
+.home-v3 .experience-list article .tag{color:#405b4f;border-color:#a0b3a5}
+.home-v3 .experience-list p,.home-v3 .project-copy p,.home-v3 .education-item p{font-size:.98rem;line-height:1.65}
+.home-v3 .project-section{background:#e3e8e0}
+.home-v3 .project-card,.home-v3 .field-note{background:#fffefa;color:#172321}
+.home-v3 .project-copy h3,.home-v3 .project-foot,.home-v3 .field-note strong{color:#172321}
+.home-v3 .project-foot,.home-v3 .field-note{border-color:#cbd3cb}
+.home-v3 .field-note span,.home-v3 .education-item small{color:#45574f}
+.home-v3 .timing-reference{margin-top:24px;color:#45574f;font-size:.95rem}
+.home-v3 .timing-reference a{color:#294e40;font-weight:600}
+.home-v3 #formacion{margin-top:68px}
+.home-v3 .contact-section{background:#293b35;color:#f2f1eb;color-scheme:dark}
+.home-v3 .contact-inner .section-index{color:#d3b575}
+.home-v3 .contact-inner h2{font-size:clamp(2.35rem,5vw,4rem)}
+.home-v3 .contact-inner p{color:#d6e0d6}
+.home-v3 .footer,.home-v3 .footer a{color:#45574f}
+.home-v3 .footer .wordmark{color:#172321}
+.home-v3 .section-heading>p{font-size:1rem}
+@media(max-width:850px){.home-v3 .bento{grid-template-columns:1fr}.home-v3 .area-card{min-height:0;gap:14px;padding:22px}.home-v3 .masthead nav{gap:12px}}
+@media(max-width:540px){.home-v3 .hero-nature,.home-v3 .hero-layout{min-height:0}.home-v3 .hero-layout{padding-top:55px;padding-bottom:88px}.home-v3 .hero h1{font-size:clamp(2rem,8vw,2.65rem)}.home-v3 .hero-statement{font-size:clamp(1.45rem,6vw,1.9rem)}.home-v3 .hero-summary,.home-v3 .hero-method{font-size:.96rem}.home-v3 .hero-bottom{font-size:.57rem;letter-spacing:.025em}.home-v3 #formacion{margin-top:42px}.home-v3 .contact-links{flex-wrap:wrap}.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(8,20,18,.95),rgba(8,20,18,.79)),linear-gradient(0deg,rgba(8,20,18,.75),transparent 45%),url('https://raw.githubusercontent.com/jotappeio/sitio-web-jotappe/main/assets/hero-bg.jpg')}}

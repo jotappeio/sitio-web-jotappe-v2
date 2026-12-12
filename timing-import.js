@@ -16,12 +16,12 @@ async function readROR(file){
  const seen=new Set();let pending=0,unnamed=0;const clocks=[];const pruebas=list(child(root,'Pruebas'),'Prueba');if(!pruebas.length)throw Error('ROR sin pruebas reconocibles.');
  for(const p of pruebas){
   const dist=val(p,'Nombre'),start=Date.parse(val(p,'FechaHoraInicio'));
-  if(!dist)throw Error('Prueba sin nombre.');if(val(p,'Iniciada')==='true'&&Number.isFinite(start))clocks.push({distance:dist,start:new Date(start).toISOString(),finished:val(p,'Finalizada')==='true'});
+  if(!dist)throw Error('Prueba sin nombre.');const started=val(p,'Iniciada')==='true',finalized=val(p,'Finalizada')==='true',validStart=Number.isFinite(start)&&start>0;const before=rows.length;
   for(const a of list(child(p,'Participantes'),'Participante')){
    const d=val(a,'Numero'),pos=val(a,'Posicion'),end=Date.parse(val(a,'TiempoTotal'));
    if(!d)throw Error('Participante sin dorsal.');
    const k=dist+'|'+d;if(seen.has(k))throw Error('Dorsal repetido: '+k);seen.add(k);
-   if(['Descalificado','Retirado','NoComenzado'].some(n=>val(a,n)==='true')||val(p,'Iniciada')!=='true'||!Number.isFinite(start)||!Number.isFinite(end)||end<start||!Number(pos)){pending++;continue}
+   if(['Descalificado','Retirado','NoComenzado'].some(n=>val(a,n)==='true')||!validStart||!Number.isFinite(end)||end<start||!Number(pos)){pending++;continue}
    const fields={};
    for(const c of list(child(a,'CamposParticipante'),'CampoParticipante')){const type=child(child(c,'Campo'),'TipoCampo');fields[norm(val(type,'Nombre'))]=val(c,'Dato')}
    let name=fields.nombre||val(a,'Nombre')||'';if(!name&&!fields.apellido){unnamed++;continue}if(!name){name=fields.apellido;fields.apellido=''}
@@ -30,6 +30,7 @@ async function readROR(file){
    const rank=n=>Number(val(a,n))>0?val(a,n):'';
    rows.push([d,name,fields.sexo||'',fields.categoria||'',dist,elapsed,rank('Posicion'),rank('PosicionSexo'),rank('PosicionCategoria'),fields.apellido||''])
   }
+  if(validStart&&(started||finalized||rows.length>before))clocks.push({distance:dist,start:new Date(start).toISOString(),finished:finalized||!started});
  }
  const seconds=t=>t.split(':').reduce((a,b)=>60*a+Number(b),0);const sorted=rows.slice(1).sort((a,b)=>seconds(a[5])-seconds(b[5]));const counts=new Map();for(const r of sorted){for(const [i,k] of [[6,JSON.stringify([r[4]])],[7,JSON.stringify([r[4],sex(r[2])])],[8,JSON.stringify([r[4],sex(r[2]),r[3]])]]){if(i===7&&!sex(r[2])||i===8&&(!sex(r[2])||!r[3])){r[i]='';continue}const n=(counts.get(k)||0)+1;counts.set(k,n);r[i]=String(n)}}rows.splice(1,rows.length-1,...sorted);
  return [{name:'Rufus · '+(rows.length-1)+' resultados · '+pending+' sin resultado · '+unnamed+' excluidos sin identificación',rows,clocks}];

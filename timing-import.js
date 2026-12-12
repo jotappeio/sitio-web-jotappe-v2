@@ -24,7 +24,7 @@ async function readROR(file){
    if(['Descalificado','Retirado','NoComenzado'].some(n=>val(a,n)==='true')||val(p,'Iniciada')!=='true'||!Number.isFinite(start)||!Number.isFinite(end)||end<start||!Number(pos)){pending++;continue}
    const fields={};
    for(const c of list(child(a,'CamposParticipante'),'CampoParticipante')){const type=child(child(c,'Campo'),'TipoCampo');fields[norm(val(type,'Nombre'))]=val(c,'Dato')}
-   let name=fields.nombre||val(a,'Nombre')||'';if(!name&&!fields.apellido){name='Dorsal '+d+' (sin identificar)';unnamed++}
+   let name=fields.nombre||val(a,'Nombre')||'';if(!name&&!fields.apellido){unnamed++;continue}if(!name){name=fields.apellido;fields.apellido=''}
    const ms=end-start,h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;
    const elapsed=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+'.'+String(ms%1000).padStart(3,'0');
    const rank=n=>Number(val(a,n))>0?val(a,n):'';
@@ -32,7 +32,7 @@ async function readROR(file){
   }
  }
  if(rows.length===1)throw Error('ROR sin resultados finalizados para importar. Se conservan los datos existentes.');
- return [{name:'Rufus · '+(rows.length-1)+' resultados · '+pending+' sin resultado · '+unnamed+' sin identificar',rows}];
+ return [{name:'Rufus · '+(rows.length-1)+' resultados · '+pending+' sin resultado · '+unnamed+' excluidos sin identificación',rows}];
 }
 
 async function read(file){const ext=file.name.split('.').pop().toLowerCase();if(file.size>20*1024*1024)throw Error('Archivo mayor a 20 MB.');if(ext==='ror')return readROR(file);if(ext==='pdf'){const pdf=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs');pdf.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs';const doc=await pdf.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableXfa:false}).promise;const rows=[];for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);rows.push(...pdfRows((await page.getTextContent()).items))}if(!rows.length)throw Error('PDF sin texto extraíble. Requiere OCR o exportación a Excel.');return [{name:'PDF · texto extraído',rows}]}if(!globalThis.XLSX)throw Error('Biblioteca Excel no disponible. Recarga la página.');const bytes=new Uint8Array(await file.arrayBuffer());const wb=XLSX.read(bytes,{type:'array',cellDates:false,cellFormula:false,cellHTML:false,raw:['csv','txt','tsv'].includes(ext),codepage:1252});return wb.SheetNames.map(name=>({name,rows:XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:'',raw:false,blankrows:false})}))}

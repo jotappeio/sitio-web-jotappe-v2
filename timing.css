@@ -60,3 +60,22 @@ html[data-public-theme="light"] .runner-medal>strong{color:#fff}
 .event-view .event-access>p{font-size:.92rem}
 @media(max-width:560px){.event-view .compact-results th:first-child,.event-view .compact-results td:first-child{width:15%}.event-view .compact-results th:last-child,.event-view .compact-results td:last-child{width:32%}.event-view .compact-results .runner-link{font-size:.94rem}.event-view .compact-results td:last-child{font-size:.82rem}.event-view .result-controls label{margin:4px 0}.event-view .race-clock-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
 @media print{#theme-toggle{display:none!important}}
+
+/* Final public distance accents; text remains explicit in both themes. */
+html[data-public-theme] [data-distance-color="0"]{--dist-ink:#bce77a;--dist-bg:#273921}
+html[data-public-theme] [data-distance-color="1"]{--dist-ink:#a9d2ff;--dist-bg:#20354c}
+html[data-public-theme] [data-distance-color="2"]{--dist-ink:#f2c487;--dist-bg:#473320}
+html[data-public-theme] [data-distance-color="3"]{--dist-ink:#dbc2ff;--dist-bg:#382b49}
+html[data-public-theme="light"] [data-distance-color="0"]{--dist-ink:#355d16;--dist-bg:#edf5e7}
+html[data-public-theme="light"] [data-distance-color="1"]{--dist-ink:#20558a;--dist-bg:#e8f0fa}
+html[data-public-theme="light"] [data-distance-color="2"]{--dist-ink:#805019;--dist-bg:#fbefdc}
+html[data-public-theme="light"] [data-distance-color="3"]{--dist-ink:#694196;--dist-bg:#f1e9fa}
+.event-view .event-distances>div[data-distance-color],.event-view .distance-tabs button[data-distance-color]:not([data-distance=""]){background:var(--dist-bg);color:var(--dist-ink);border-color:var(--dist-ink);font-weight:800}
+.event-view .distance-tabs button{min-height:48px;font-size:1.12rem}
+.event-view .distance-tabs button[aria-pressed="true"]:not([data-distance=""]){background:var(--dist-ink);color:var(--dist-bg);outline:2px solid var(--dist-ink);outline-offset:2px}
+.event-view .race-clock-grid h3{font-size:1.25rem;color:var(--dist-ink);font-weight:800}
+.event-view .race-clock-grid p:empty{display:none}
+html[data-public-theme] .event-view .compact-results .distance-divider th[data-distance-color]{background:var(--dist-bg)!important;color:var(--dist-ink);font-size:1rem;border-left:4px solid var(--dist-ink);padding:11px 12px}
+html[data-public-theme] .awards-list>h3[data-distance-color]{background:var(--dist-bg);color:var(--dist-ink);border-left:4px solid var(--dist-ink);padding:10px 12px;font-size:1rem}
+.event-view .runner-link small{font-weight:750;font-size:.79rem}
+#theme-toggle{font-size:1.25rem;min-width:44px;min-height:44px}

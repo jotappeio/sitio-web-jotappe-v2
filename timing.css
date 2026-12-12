@@ -29,3 +29,34 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;back
 
 /* Fourth and fifth places are recognitions, not medal podiums. */
 .medal-4,.medal-5{--medal:#bac5ce;--medal-bg:#252c33}.award-extra{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:10px 8px;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500}.award-extra>strong{font-size:1.15rem;color:var(--muted)}.award-extra>span{min-width:0;overflow-wrap:anywhere}.award-extra small{display:block;font-size:.72rem;letter-spacing:0}.award-extra b{font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Public results appearance: administrator remains unchanged. */
+html[data-public-theme="light"]{color-scheme:light;--ink:#17212a;--muted:#475563;--accent:#426b16;--line:#cbd3da;--panel:#fff;--base:#f7f9fa;background:var(--base);color:var(--ink)}
+html[data-public-theme="light"] .event-view{--ink:#17212a;--muted:#475563;--accent:#426b16;--line:#cbd3da;--panel:#fff;--base:#f7f9fa}
+html[data-public-theme="light"] header,html[data-public-theme="light"] .admin-preview{background:var(--panel)}
+html[data-public-theme="light"] .event-view header{background:transparent}
+html[data-public-theme="light"] input,html[data-public-theme="light"] select,html[data-public-theme="light"] button,html[data-public-theme="light"] .event-view .result-controls input,html[data-public-theme="light"] .event-view .result-controls select{background:#fff;color:var(--ink);border-color:#8996a1}
+html[data-public-theme="light"] input::placeholder{color:#52616e}
+html[data-public-theme="light"] button:hover,html[data-public-theme="light"] tbody tr:hover{background:#eaf0e5}
+html[data-public-theme="light"] .primary-action,html[data-public-theme="light"] .distance-tabs button[aria-pressed=true]{background:#426b16;color:#fff;border-color:#426b16}
+html[data-public-theme="light"] .secondary-action{background:#fff;color:var(--ink)}
+html[data-public-theme="light"] th,html[data-public-theme="light"] .event-view th:first-child,html[data-public-theme="light"] .event-view .compact-results thead th,html[data-public-theme="light"] .event-view .compact-results .distance-divider th{background:#e4e9ed!important;color:#263745}
+html[data-public-theme="light"] .event-view td:first-child{background:#fff}
+html[data-public-theme="light"] .event-view .compact-results td:first-child{background:transparent}
+html[data-public-theme="light"] .event-view .runner-link small,html[data-public-theme="light"] .event-view .compact-results .runner-link .runner-category,html[data-public-theme="light"] .podium-athlete small,html[data-public-theme="light"] .podium-athlete b,html[data-public-theme="light"] .awards-list>h3{color:#475563}
+html[data-public-theme="light"] .medal-1{--medal:#795500;--medal-bg:#f8ebc2}
+html[data-public-theme="light"] .medal-2{--medal:#465663;--medal-bg:#e2e8ed}
+html[data-public-theme="light"] .medal-3{--medal:#88451e;--medal-bg:#f4e0d1}
+html[data-public-theme="light"] .medal-4,html[data-public-theme="light"] .medal-5{--medal:#475563;--medal-bg:#e2e8ed}
+html[data-public-theme="light"] dialog,html[data-public-theme="light"] .runner-stats>div{background:#fff;color:var(--ink)}
+html[data-public-theme="light"] .runner-identity p,html[data-public-theme="light"] .runner-card>small,html[data-public-theme="light"] .runner-time small,html[data-public-theme="light"] .runner-stats small,html[data-public-theme="light"] .runner-more,html[data-public-theme="light"] .runner-medal small{color:#475563}
+html[data-public-theme="light"] .runner-medal>strong{color:#fff}
+#theme-toggle{float:right;margin:0 0 8px 12px;font-size:.82rem;min-height:36px;padding:6px 12px;border-radius:5px}
+.event-view .race-clock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));max-width:620px}
+.event-view .race-clock-grid>div{min-width:0;width:100%;padding:12px 6px}
+.event-view .race-clock-grid h3{margin:5px 0 10px}.event-view .race-clock-grid p{font-size:.85rem;margin:8px 0 2px}
+.event-view .race-clock-grid strong{font-size:clamp(1.35rem,5vw,2rem)!important;white-space:nowrap}
+.event-view .compact-results .runner-link{font-size:1rem}.event-view .compact-results td:last-child{font-size:.95rem;font-weight:650}
+.event-view .event-access>p{font-size:.92rem}
+@media(max-width:560px){.event-view .compact-results th:first-child,.event-view .compact-results td:first-child{width:15%}.event-view .compact-results th:last-child,.event-view .compact-results td:last-child{width:32%}.event-view .compact-results .runner-link{font-size:.94rem}.event-view .compact-results td:last-child{font-size:.82rem}.event-view .result-controls label{margin:4px 0}.event-view .race-clock-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media print{#theme-toggle{display:none!important}}

@@ -1,0 +1,32 @@
+/* MT-005: navegación común, independiente de cada producto. */
+.ecosystem-nav{background:#172321;color:#f2f1eb;border-bottom:1px solid #46574e;font:600 .88rem/1.45 system-ui,sans-serif}
+.ecosystem-inner{width:min(1160px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.ecosystem-brand{font-size:1.5rem;font-weight:750;letter-spacing:-.06em;text-decoration:none;color:#fff}
+.ecosystem-links{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+.ecosystem-links a{color:#e2e9e2;text-decoration:none;padding:9px 0;border-bottom:2px solid transparent}
+.ecosystem-links a[aria-current="page"]{border-color:#b8cbbf;color:white}
+.ecosystem-links a:hover{text-decoration:underline}
+.ecosystem-nav a:focus-visible,.profile-nav a:focus-visible{outline:2px solid #b8cbbf;outline-offset:4px}
+.ecosystem-nav [hidden]{display:none!important}
+.home-v3 .profile-nav{background:#f5f3ee;border-bottom:1px solid #cbd3cb;color:#294e40}
+.home-v3 .profile-nav .masthead-inner{min-height:0;padding:10px 0;justify-content:center}
+.home-v3 .profile-nav nav{justify-content:center;gap:8px 24px;width:100%}
+.home-v3 .profile-nav nav a{color:#294e40;padding:6px 0}
+.home-v3 .profile-nav nav a:hover{text-decoration:underline}
+.ecosystem-nav .ecosystem-brand:focus-visible{outline-color:#fff}
+.timing-portal-intro{margin:0 0 26px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.timing-portal-intro figure{margin:0}
+.timing-portal-intro img{width:100%;height:clamp(180px,28vw,340px);object-fit:cover;display:block}
+.timing-portal-intro figcaption{font-size:.78rem;color:var(--muted);margin-top:8px}
+.timing-portal-intro h2{font:400 clamp(1.8rem,3.5vw,2.7rem)/1.14 Georgia,serif;letter-spacing:-.025em;margin:0 0 12px}
+.timing-portal-intro p{font-size:1rem;line-height:1.6;margin:0}
+.event-view .timing-portal-intro,.event-view .portal-heading{display:none!important}
+.portal-heading{font:400 clamp(1.6rem,3vw,2.2rem)/1.2 Georgia,serif;margin:0 0 8px}
+body:not(.event-view) #content>article{padding-top:20px}
+body:not(.event-view) #content>article>.event-card-thumbnail:not(.event-card-logo){object-fit:contain;aspect-ratio:16/10}
+body:not(.event-view) #content>article h2{font-size:clamp(1.5rem,3vw,2.3rem)}
+body.calendar-space>main>header nav{float:none}
+body.calendar-space>main>header{padding-top:0}
+@media(max-width:760px){.ecosystem-inner{align-items:flex-start;flex-direction:column;gap:3px;padding:12px 0;width:calc(100% - 32px)}.ecosystem-links{gap:4px 16px}.ecosystem-links a{font-size:.82rem;min-height:40px;display:flex;align-items:center}.home-v3 .profile-nav nav{justify-content:flex-start;gap:4px 14px}.home-v3 .profile-nav nav a{font-size:.76rem}.timing-portal-intro{grid-template-columns:1fr;gap:18px}.timing-portal-intro img{height:clamp(180px,55vw,300px)}}
+@media print{.ecosystem-nav,.profile-nav,.timing-portal-intro,.portal-heading{display:none!important}}
+body:not(.event-view) .event-original-brand{display:none}body.event-view .ecosystem-nav{display:none!important}

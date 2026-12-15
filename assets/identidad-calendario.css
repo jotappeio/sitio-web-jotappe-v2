@@ -1,0 +1,83 @@
+/* Agenda: prioridad a fechas y consulta, sin portada fotográfica. */
+body.calendar-space{background:#f8f6f0;color:#2d332e}
+body.calendar-space main{width:min(100%,1120px);padding:clamp(18px,4vw,40px) clamp(16px,4vw,40px) 50px}
+body.calendar-space>main>header.calendar-hero{background:none;color:#263b32;padding:0 0 20px;min-height:0;display:block;border-bottom:2px solid #50685a;margin:0 0 24px}
+body.calendar-space>main>header.calendar-hero h1{color:#263b32;font-family:Georgia,serif;letter-spacing:-.04em;font-size:clamp(2rem,4vw,3.6rem);margin:6px 0 8px}
+body.calendar-space>main>header.calendar-hero p{color:#526457;font-size:.95rem;margin:0}
+body.calendar-space .calendar-kicker{font-size:.7rem;font-weight:700;letter-spacing:.13em;color:#596e60}
+body.calendar-space .calendar-layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.5fr);gap:clamp(24px,5vw,60px);align-items:start}
+body.calendar-space .calendar-control{position:sticky;top:18px;border-top:3px solid #50685a;padding:16px 0}
+body.calendar-space .years button{border-radius:0;padding:6px 24px}
+body.calendar-space .days button.has-event{background:#e5ece3;border-bottom:2px solid #50685a}
+body.calendar-space .days button[aria-pressed=true]{background:#294e40;color:#fff}
+body.calendar-space .listing{margin:0;border-top:0}
+body.calendar-space .list-head{border-bottom:1px solid #b8c6ba;padding-bottom:12px}
+body.calendar-space #list-title{margin:0;font-size:clamp(1.5rem,3vw,2.2rem)}
+body.calendar-space .month-group{padding:20px 0;border-bottom:1px solid #b8c6ba}
+body.calendar-space .month-group>h3{font-size:1.7rem;margin:0 0 12px;color:#263b32}
+body.calendar-space .entry:has(img){grid-template-columns:90px minmax(0,1fr);gap:15px;align-items:center}
+body.calendar-space .entry img{aspect-ratio:4/3;width:100%;object-fit:contain}
+body.calendar-space .entry h4{font-size:clamp(1.1rem,2vw,1.5rem);margin:4px 0}
+body.calendar-space .entry p{font-size:.88rem;line-height:1.5;margin:3px 0}
+body.calendar-space .entry p:first-child{font-size:.72rem;font-weight:650;letter-spacing:.035em}
+body.calendar-space .entry a{font-size:.86rem;font-weight:600}
+body.calendar-space .month-group>p{font-size:.86rem;color:#59665c;margin:0}
+@media(max-width:760px){body.calendar-space .calendar-layout{grid-template-columns:1fr;gap:24px}body.calendar-space .calendar-control{position:static;padding:10px 0 0;border-top:0}body.calendar-space .days button{min-height:42px}body.calendar-space .month-group{padding:16px 0}body.calendar-space .entry:has(img){grid-template-columns:70px minmax(0,1fr);gap:12px}body.calendar-space .entry{padding:14px 0}body.calendar-space .entry a{padding:8px 0}body.calendar-space>main>header.calendar-hero{margin-bottom:14px;padding-bottom:14px}}
+
+/* Franja contextual de la agenda: no se atribuye la foto a una competencia del listado. */
+body.calendar-space>main>header.calendar-hero{background:#254a43;background-image:linear-gradient(90deg,rgba(12,32,29,.94),rgba(12,32,29,.72) 43%,rgba(12,32,29,.15) 100%),url('/assets/archivo/60660.webp');background-size:cover;background-position:center 64%;padding:clamp(22px,3.5vw,38px);min-height:170px;border:0;color:#fff;display:flex;flex-direction:column;justify-content:center}
+body.calendar-space>main>header.calendar-hero h1,body.calendar-space>main>header.calendar-hero p,body.calendar-space>main>header.calendar-hero .calendar-kicker{color:#fff}
+body.calendar-space>main>header.calendar-hero h1{font-size:clamp(1.9rem,4vw,3.2rem)}
+@media(max-width:760px){body.calendar-space>main>header.calendar-hero{min-height:145px;padding:18px 16px;background-image:linear-gradient(90deg,rgba(12,32,29,.93),rgba(12,32,29,.63)),url('/assets/archivo/60660.webp');background-position:center 65%;margin-bottom:12px}}
+
+/* MT-005.1: contexto permanente y agenda independiente, lectura prioritaria. */
+body.calendar-space{background:#254a43;isolation:isolate;position:relative}
+body.calendar-space::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,32,29,.18),rgba(12,32,29,.36)),url('/assets/archivo/60660.webp') center 60%/cover no-repeat}
+body.calendar-space main{width:min(1120px,calc(100% - clamp(24px,14vw,220px)));margin:24px auto;background:rgba(248,246,240,.97)}
+body.calendar-space>main>header.calendar-hero{background:none;color:#263b32;min-height:0;padding:0 0 18px;border-bottom:2px solid #50685a;margin:0 0 24px;display:block}
+body.calendar-space>main>header.calendar-hero h1{color:#263b32}
+body.calendar-space>main>header.calendar-hero p,body.calendar-space>main>header.calendar-hero .calendar-kicker{color:#526457}
+@media(max-width:760px){body.calendar-space main{width:calc(100% - 20px);margin:10px auto;padding:16px 12px 30px}body.calendar-space>main>header.calendar-hero{margin-bottom:10px;padding-bottom:14px}}
+@media print{body.calendar-space::before{display:none}body.calendar-space main{width:100%;margin:0;background:white}}
+
+/* Agenda sobre papel translúcido, fondo de baja intensidad. */
+body.calendar-space::before{background:linear-gradient(rgba(227,233,224,.64),rgba(216,227,219,.71)),url('/assets/archivo/60660.webp') center 60%/cover no-repeat}
+body.calendar-space main{background:rgba(248,246,240,.84)}
+@media print{body.calendar-space main{background:white}}
+
+/* MT-005.1: agenda mineral, tono tierra y oliva translúcido. */
+@media screen{
+body.calendar-space{color:#f4f0e2;color-scheme:dark}
+body.calendar-space::before{background:linear-gradient(rgba(30,38,30,.54),rgba(30,38,30,.67)),url('/assets/archivo/60660.webp') center 60%/cover no-repeat}
+body.calendar-space main{background:rgba(48,58,44,.80)}
+body.calendar-space>main>header.calendar-hero h1,body.calendar-space #list-title,body.calendar-space .month-group>h3,body.calendar-space .entry h4{color:#f4f0e2}
+body.calendar-space p,body.calendar-space>main>header.calendar-hero p,body.calendar-space>main>header.calendar-hero .calendar-kicker,body.calendar-space .month-group>p,body.calendar-space .week{color:#e0e5d5}
+body.calendar-space a{color:#e4d5a5}
+body.calendar-space button{color:#f4f0e2;border-color:#9aa68c}
+body.calendar-space .days button{border-color:transparent}
+body.calendar-space .days button.has-event{background:#66765b;border-bottom-color:#d4c89a}
+body.calendar-space .days button[aria-pressed=true],body.calendar-space .years [aria-pressed=true]{background:#e3d9ad;color:#253328}
+body.calendar-space .days button:hover:not([aria-pressed=true]){background:#56694e}
+body.calendar-space button:focus-visible,body.calendar-space a:focus-visible{outline-color:#e4d5a5}
+body.calendar-space .entry,body.calendar-space .month-group,body.calendar-space .list-head,body.calendar-space>main>header.calendar-hero{border-color:#89977d}
+body.calendar-space .ecosystem-nav{background:#20362f;color:#edf1e9;border-color:#526b5c}
+body.calendar-space .ecosystem-brand,body.calendar-space .ecosystem-links a{color:#edf1e9}
+body.calendar-space .ecosystem-links a[aria-current="page"]{border-color:#e4d5a5}
+}
+
+/* Fechas y nombres prioritarios, con cifras tabulares. */
+@media screen{
+body.calendar-space{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;color:#fffbed}
+body.calendar-space>main>header.calendar-hero h1,body.calendar-space #list-title,body.calendar-space .month-group>h3{color:#fffbed;font-family:Georgia,serif}
+body.calendar-space .entry h4{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(1.08rem,2vw,1.35rem);font-weight:700;line-height:1.35;color:#fffbed}
+body.calendar-space p,body.calendar-space>main>header.calendar-hero p,body.calendar-space .month-group>p{color:#f1f2e5;font-size:1rem}
+body.calendar-space .entry p{font-size:.95rem;line-height:1.5;color:#f1f2e5}
+body.calendar-space .entry p:first-child,body.calendar-space>main>header.calendar-hero .calendar-kicker{font-size:.85rem;color:#efe3b5;font-weight:650;letter-spacing:.035em}
+body.calendar-space .entry a,body.calendar-space a{color:#ffedba;font-weight:650}
+body.calendar-space .entry a{font-size:.95rem}
+body.calendar-space .week{font-size:.85rem;font-weight:600;color:#f1f2e5}
+body.calendar-space .days button{font-size:1rem;font-weight:550;font-variant-numeric:tabular-nums;min-height:44px}
+body.calendar-space .days button.has-event{font-weight:800}
+body.calendar-space .monthbar h2{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700;font-size:clamp(1.1rem,2vw,1.4rem);text-align:center}
+body.calendar-space .years button,body.calendar-space #month-only,body.calendar-space #all{font-size:.95rem;font-weight:600}
+}

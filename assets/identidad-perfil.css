@@ -1,0 +1,69 @@
+/* Continuidad documental: sin fotografía añadida ni alteración de contenidos. */
+.home-v3 .profile-nav{position:relative}
+.home-v3 .area-symbol,.home-v3 .area-top>span:first-child{display:none}
+.home-v3 .area-top{display:none}
+.home-v3 .section .section-index{letter-spacing:.07em}
+.home-v3 .profile-body .large-copy{font-family:Georgia,serif;font-weight:400;line-height:1.5}
+.home-v3 .project-card,.home-v3 .field-note{background:transparent;border:0}
+.home-v3 .project-copy{padding:20px 0}
+.home-v3 .field-note figcaption{padding:12px 0}
+.home-v3 .project-section{background:#e8eae1}
+.home-v3 .experience-list article{padding-block:24px}
+@media(max-width:600px){.home-v3 .profile-nav nav{gap:4px 14px}.home-v3 .hero-layout{padding-top:40px;padding-bottom:72px}.home-v3 .experience-list article{padding-block:18px}.home-v3 .project-copy{padding:14px 0}}
+
+/* Fotografía territorial propia, conserva composición y textos del perfil. */
+.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(9,24,23,.93) 0%,rgba(9,24,23,.81) 35%,rgba(9,24,23,.28) 75%,rgba(9,24,23,.08) 100%),linear-gradient(0deg,rgba(9,24,23,.64),transparent 35%),url('/assets/archivo/60702.webp');background-size:cover;background-position:center 48%}
+@media(max-width:540px){.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(9,24,23,.89),rgba(9,24,23,.62)),linear-gradient(0deg,rgba(9,24,23,.55),transparent 60%),url('/assets/archivo/60702.webp');background-position:43% center}}
+
+/* MT-005.1: paisaje permanente detrás del contenido, independiente de portada. */
+body.home-v3{background:#263e39;isolation:isolate;position:relative}
+body.home-v3::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,30,27,.24),rgba(12,30,27,.36)),url('/assets/archivo/60702.webp') center center/cover no-repeat}
+.home-v3 main#contenido{width:min(1240px,calc(100% - clamp(24px,12vw,200px)));margin:22px auto 0;background:rgba(242,241,235,.96)}
+.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(8,20,18,.91),rgba(9,25,22,.68) 48%,rgba(12,29,23,.22)),linear-gradient(0deg,rgba(8,20,18,.62),transparent 45%),url('https://raw.githubusercontent.com/jotappeio/sitio-web-jotappe/main/assets/hero-bg.jpg')}
+.home-v3 .footer{width:min(1240px,calc(100% - clamp(24px,12vw,200px)));padding-inline:clamp(16px,3vw,36px);background:rgba(242,241,235,.96);margin-bottom:24px}
+@media(max-width:760px){.home-v3 main#contenido,.home-v3 .footer{width:calc(100% - 20px)}.home-v3 main#contenido{margin-top:10px}.home-v3 .hero-nature{background-position:58% center}.home-v3 .footer{margin-bottom:10px}}
+@media(max-width:540px){.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(8,20,18,.88),rgba(9,25,22,.65)),linear-gradient(0deg,rgba(8,20,18,.62),transparent 45%),url('https://raw.githubusercontent.com/jotappeio/sitio-web-jotappe/main/assets/hero-bg.jpg')}}
+@media print{body.home-v3::before{display:none}.home-v3 main#contenido,.home-v3 .footer{width:100%;margin:0;background:#fff}}
+
+/* Equilibrio ambiental: fotografía subordinada y papel translúcido. */
+body.home-v3::before{background:linear-gradient(rgba(225,230,224,.64),rgba(211,222,216,.70)),url('/assets/archivo/60702.webp') center center/cover no-repeat}
+.home-v3 main#contenido,.home-v3 .footer{background:rgba(242,241,235,.84)}
+.home-v3 .project-section{background:rgba(232,234,225,.36)}
+.home-v3 .areas-section,.home-v3 .contact-section{background:rgba(34,54,47,.94)}
+@media print{.home-v3 main#contenido,.home-v3 .footer{background:#fff}}
+
+/* MT-005.1: atmósfera mineral y vegetal, sin velo blanco. */
+@media screen{
+body.home-v3::before{background:linear-gradient(rgba(16,31,29,.56),rgba(16,31,29,.67)),url('/assets/archivo/60702.webp') center center/cover no-repeat}
+body.home-v3{--ink:#edf1e9;--soft:#d0dbd2;--line:#899e8c;color:var(--ink)}
+.home-v3 main#contenido,.home-v3 .footer{background:rgba(25,44,39,.79);color:#edf1e9}
+.home-v3 .intro-strip,.home-v3 .profile-body .large-copy,.home-v3 .project-copy h3,.home-v3 .project-foot,.home-v3 .field-note strong,.home-v3 .footer,.home-v3 .footer a,.home-v3 .footer .wordmark{color:#edf1e9}
+.home-v3 .section-index,.home-v3 .project-type,.home-v3 .date,.home-v3 .education-item>span,.home-v3 .experience-list article .tag,.home-v3 .timing-reference a{color:#c3d8bc}
+.home-v3 .intro-strip span:first-child{color:#dfc18f}
+.home-v3 .profile-body p,.home-v3 .section-heading>p,.home-v3 .experience-list p,.home-v3 .project-copy p,.home-v3 .field-note span,.home-v3 .education-item p,.home-v3 .education-item small,.home-v3 .timing-reference,.home-v3 .education-note{color:#d3ded5}
+.home-v3 .project-section{background:rgba(43,59,49,.22)}
+.home-v3 .areas-section,.home-v3 .contact-section{background:rgba(17,36,32,.56)}
+.home-v3 .ecosystem-nav,.home-v3 .profile-nav{background:#20362f;color:#edf1e9;border-color:#526b5c}
+.home-v3 .ecosystem-brand,.home-v3 .ecosystem-links a,.home-v3 .profile-nav nav a{color:#edf1e9}
+.home-v3 .ecosystem-links a[aria-current="page"]{border-color:#c3d8bc}
+.home-v3 .ecosystem-nav a:focus-visible,.home-v3 .profile-nav a:focus-visible{outline-color:#c3d8bc}
+}
+
+/* Legibilidad: contraste y tipografía sin alterar fondos aprobados. */
+@media screen{
+body.home-v3{--ink:#f8faf5;--soft:#eef3eb;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.7}
+.home-v3 h1,.home-v3 h2,.home-v3 .project-copy h3{font-family:Georgia,serif;font-weight:400;color:#f8faf5}
+.home-v3 .profile-body p,.home-v3 .section-heading>p,.home-v3 .experience-list p,.home-v3 .project-copy p,.home-v3 .field-note span,.home-v3 .education-item p,.home-v3 .education-item small,.home-v3 .timing-reference,.home-v3 .education-note,.home-v3 .area-card p,.home-v3 .contact-inner p{color:#edf3eb;font-size:1rem;line-height:1.7}
+.home-v3 .profile-body .large-copy{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(1.12rem,2vw,1.35rem);font-weight:500;line-height:1.65;color:#fff}
+.home-v3 .section-index,.home-v3 .project-type,.home-v3 .date,.home-v3 .education-item>span,.home-v3 .experience-list article .tag{color:#d9e9cb;font-size:.85rem;font-weight:650;letter-spacing:.025em}
+.home-v3 .experience-list h3,.home-v3 .education-item h3,.home-v3 .area-card h3,.home-v3 .field-note strong{color:#fff;font-weight:650;line-height:1.35}
+.home-v3 .hero-summary,.home-v3 .hero-method{color:#f5f8f2;font-size:1rem;line-height:1.65}
+.home-v3 .hero-statement{color:#f0f5e9}
+.home-v3 .intro-strip,.home-v3 .footer,.home-v3 .footer a{font-size:.88rem;color:#f0f4ed}
+.home-v3 .profile-nav nav a{font-size:.9rem;font-weight:600;line-height:1.45}
+.home-v3 .project-foot,.home-v3 .timing-reference a,.home-v3 .contact-links a{font-size:.96rem;font-weight:650;color:#e3f0d7;text-decoration:underline;text-underline-offset:4px}
+.home-v3 a:focus-visible{outline-color:#e3f0d7}
+}
+
+/* Naturalidad editorial: retirar columnas y espacios reservados a rótulos eliminados. */
+.home-v3 .experience-list article{grid-template-columns:150px minmax(0,1fr);gap:24px}.home-v3 .section-heading h2,.home-v3 .section-side h2{margin-top:0}.home-v3 .area-card{justify-content:center}.home-v3 .timing-reference:has(a[hidden]){display:none}.home-v3 .project-copy p{min-height:0}.home-v3 .hero-copy h1{margin-top:0}@media(max-width:760px){.home-v3 .experience-list article{grid-template-columns:110px minmax(0,1fr);gap:14px}}@media(max-width:540px){.home-v3 .experience-list article{grid-template-columns:1fr;gap:7px}}

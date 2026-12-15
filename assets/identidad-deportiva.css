@@ -41,3 +41,14 @@ body.timing-space:not(.event-view) #message:not(:empty){margin:0;padding:12px 20
 body.timing-space:not(.event-view) #message:empty{display:none}
 @media(max-width:760px){body.timing-space:not(.event-view) main{width:calc(100% - 20px);margin:10px auto;padding:0 0 12px}html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{background-image:linear-gradient(0deg,rgba(8,24,29,.96),rgba(8,24,29,.70) 35%,rgba(8,24,29,.10) 80%),url('/assets/archivo/60660.webp');min-height:300px;margin-bottom:10px}body.timing-space:not(.event-view) .portal-heading{padding:18px 14px 12px}body.timing-space:not(.event-view) #content{padding:0 12px 14px}}
 @media print{body.timing-space:not(.event-view)::before{display:none}body.timing-space:not(.event-view) main{width:100%;margin:0}}
+
+/* El fondo queda como atmósfera, no como segunda portada. */
+body.timing-space:not(.event-view)::before{background:linear-gradient(rgba(213,224,223,.67),rgba(202,215,214,.73)),url('/assets/archivo/60638.webp') center 45%/cover no-repeat}
+html[data-public-theme="light"] body.timing-space:not(.event-view){--ambient-panel:rgba(246,249,247,.84);--ambient-card:rgba(255,255,255,.60)}
+html[data-public-theme="dark"] body.timing-space:not(.event-view){--ambient-panel:rgba(17,34,41,.94);--ambient-card:rgba(28,46,53,.72)}
+html[data-public-theme="dark"] body.timing-space:not(.event-view)::before{background:linear-gradient(rgba(13,29,36,.70),rgba(13,29,36,.79)),url('/assets/archivo/60638.webp') center 45%/cover no-repeat}
+body.timing-space:not(.event-view) main{background:var(--ambient-panel);padding-bottom:0}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{margin-bottom:0}
+body.timing-space:not(.event-view) .portal-heading,body.timing-space:not(.event-view) #content,body.timing-space:not(.event-view) #message:not(:empty){background:transparent}
+body.timing-space:not(.event-view) #content>article{background:var(--ambient-card)}
+@media print{body.timing-space:not(.event-view) main{background:var(--panel)}}

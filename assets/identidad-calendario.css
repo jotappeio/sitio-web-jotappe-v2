@@ -39,3 +39,8 @@ body.calendar-space>main>header.calendar-hero h1{color:#263b32}
 body.calendar-space>main>header.calendar-hero p,body.calendar-space>main>header.calendar-hero .calendar-kicker{color:#526457}
 @media(max-width:760px){body.calendar-space main{width:calc(100% - 20px);margin:10px auto;padding:16px 12px 30px}body.calendar-space>main>header.calendar-hero{margin-bottom:10px;padding-bottom:14px}}
 @media print{body.calendar-space::before{display:none}body.calendar-space main{width:100%;margin:0;background:white}}
+
+/* Agenda sobre papel translúcido, fondo de baja intensidad. */
+body.calendar-space::before{background:linear-gradient(rgba(227,233,224,.64),rgba(216,227,219,.71)),url('/assets/archivo/60660.webp') center 60%/cover no-repeat}
+body.calendar-space main{background:rgba(248,246,240,.84)}
+@media print{body.calendar-space main{background:white}}

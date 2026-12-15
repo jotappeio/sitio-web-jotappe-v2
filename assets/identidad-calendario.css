@@ -64,3 +64,20 @@ body.calendar-space .ecosystem-nav{background:#20362f;color:#edf1e9;border-color
 body.calendar-space .ecosystem-brand,body.calendar-space .ecosystem-links a{color:#edf1e9}
 body.calendar-space .ecosystem-links a[aria-current="page"]{border-color:#e4d5a5}
 }
+
+/* Fechas y nombres prioritarios, con cifras tabulares. */
+@media screen{
+body.calendar-space{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;color:#fffbed}
+body.calendar-space>main>header.calendar-hero h1,body.calendar-space #list-title,body.calendar-space .month-group>h3{color:#fffbed;font-family:Georgia,serif}
+body.calendar-space .entry h4{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(1.08rem,2vw,1.35rem);font-weight:700;line-height:1.35;color:#fffbed}
+body.calendar-space p,body.calendar-space>main>header.calendar-hero p,body.calendar-space .month-group>p{color:#f1f2e5;font-size:1rem}
+body.calendar-space .entry p{font-size:.95rem;line-height:1.5;color:#f1f2e5}
+body.calendar-space .entry p:first-child,body.calendar-space>main>header.calendar-hero .calendar-kicker{font-size:.85rem;color:#efe3b5;font-weight:650;letter-spacing:.035em}
+body.calendar-space .entry a,body.calendar-space a{color:#ffedba;font-weight:650}
+body.calendar-space .entry a{font-size:.95rem}
+body.calendar-space .week{font-size:.85rem;font-weight:600;color:#f1f2e5}
+body.calendar-space .days button{font-size:1rem;font-weight:550;font-variant-numeric:tabular-nums;min-height:44px}
+body.calendar-space .days button.has-event{font-weight:800}
+body.calendar-space .monthbar h2{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700;font-size:clamp(1.1rem,2vw,1.4rem);text-align:center}
+body.calendar-space .years button,body.calendar-space #month-only,body.calendar-space #all{font-size:.95rem;font-weight:600}
+}

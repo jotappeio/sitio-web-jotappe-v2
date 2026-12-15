@@ -64,3 +64,16 @@ body.timing-space:not(.event-view) .ecosystem-brand,body.timing-space:not(.event
 body.timing-space:not(.event-view) .ecosystem-links a[aria-current="page"]{border-color:#bce6d7}
 body.timing-space:not(.event-view) .ecosystem-nav a:focus-visible{outline-color:#bce6d7}
 }
+
+/* Legibilidad del directorio deportivo, no de fichas individuales. */
+@media screen{
+html[data-public-theme] body.timing-space:not(.event-view){--ink:#f8fbf9;--muted:#e4efeb;--accent:#cbf3e2;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero h1{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.08;overflow-wrap:anywhere}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero p{color:#f5faf7;font-size:1.05rem;line-height:1.55}
+body.timing-space:not(.event-view) .sports-kicker{color:#d6efe4;font-size:.85rem;letter-spacing:.08em}
+body.timing-space:not(.event-view) .portal-heading,body.timing-space:not(.event-view) #content>article h2{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f8fbf9;font-weight:750;line-height:1.25}
+body.timing-space:not(.event-view) #content>article small{color:#d6efe4;font-size:.85rem;font-weight:650}
+body.timing-space:not(.event-view) #content>article p{font-size:1rem;line-height:1.6;color:#e4efeb}
+html[data-public-theme] body.timing-space:not(.event-view) #content>article a{font-size:.96rem;font-weight:700;color:#102d35;background:#cbf3e2}
+body.timing-space:not(.event-view) #content>article a:hover{background:#edf9ee;color:#102d35}
+}

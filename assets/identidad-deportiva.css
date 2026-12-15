@@ -52,3 +52,15 @@ html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{ma
 body.timing-space:not(.event-view) .portal-heading,body.timing-space:not(.event-view) #content,body.timing-space:not(.event-view) #message:not(:empty){background:transparent}
 body.timing-space:not(.event-view) #content>article{background:var(--ambient-card)}
 @media print{body.timing-space:not(.event-view) main{background:var(--panel)}}
+
+/* MT-005.1: portal con profundidad petrolera, preserva selector de apariencia. */
+@media screen{
+html[data-public-theme="light"] body.timing-space:not(.event-view){--base:#31494b;--panel:#31494b;--ink:#f0f6f3;--muted:#d0e0dc;--line:#77918d;--accent:#bce6d7;--ambient-panel:rgba(36,63,66,.77);--ambient-card:rgba(22,43,46,.42)}
+html[data-public-theme="dark"] body.timing-space:not(.event-view){--ambient-panel:rgba(15,29,36,.86);--ambient-card:rgba(25,45,52,.58)}
+body.timing-space:not(.event-view)::before{background:linear-gradient(rgba(15,33,37,.55),rgba(15,33,37,.66)),url('/assets/archivo/60638.webp') center 45%/cover no-repeat}
+html[data-public-theme="light"] body.timing-space:not(.event-view) #content>article a{color:#102d35}
+body.timing-space:not(.event-view) .ecosystem-nav{background:#20362f;color:#edf1e9;border-color:#526b5c}
+body.timing-space:not(.event-view) .ecosystem-brand,body.timing-space:not(.event-view) .ecosystem-links a{color:#edf1e9}
+body.timing-space:not(.event-view) .ecosystem-links a[aria-current="page"]{border-color:#bce6d7}
+body.timing-space:not(.event-view) .ecosystem-nav a:focus-visible{outline-color:#bce6d7}
+}

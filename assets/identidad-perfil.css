@@ -31,3 +31,20 @@ body.home-v3::before{background:linear-gradient(rgba(225,230,224,.64),rgba(211,2
 .home-v3 .project-section{background:rgba(232,234,225,.36)}
 .home-v3 .areas-section,.home-v3 .contact-section{background:rgba(34,54,47,.94)}
 @media print{.home-v3 main#contenido,.home-v3 .footer{background:#fff}}
+
+/* MT-005.1: atmósfera mineral y vegetal, sin velo blanco. */
+@media screen{
+body.home-v3::before{background:linear-gradient(rgba(16,31,29,.56),rgba(16,31,29,.67)),url('/assets/archivo/60702.webp') center center/cover no-repeat}
+body.home-v3{--ink:#edf1e9;--soft:#d0dbd2;--line:#899e8c;color:var(--ink)}
+.home-v3 main#contenido,.home-v3 .footer{background:rgba(25,44,39,.79);color:#edf1e9}
+.home-v3 .intro-strip,.home-v3 .profile-body .large-copy,.home-v3 .project-copy h3,.home-v3 .project-foot,.home-v3 .field-note strong,.home-v3 .footer,.home-v3 .footer a,.home-v3 .footer .wordmark{color:#edf1e9}
+.home-v3 .section-index,.home-v3 .project-type,.home-v3 .date,.home-v3 .education-item>span,.home-v3 .experience-list article .tag,.home-v3 .timing-reference a{color:#c3d8bc}
+.home-v3 .intro-strip span:first-child{color:#dfc18f}
+.home-v3 .profile-body p,.home-v3 .section-heading>p,.home-v3 .experience-list p,.home-v3 .project-copy p,.home-v3 .field-note span,.home-v3 .education-item p,.home-v3 .education-item small,.home-v3 .timing-reference,.home-v3 .education-note{color:#d3ded5}
+.home-v3 .project-section{background:rgba(43,59,49,.22)}
+.home-v3 .areas-section,.home-v3 .contact-section{background:rgba(17,36,32,.56)}
+.home-v3 .ecosystem-nav,.home-v3 .profile-nav{background:#20362f;color:#edf1e9;border-color:#526b5c}
+.home-v3 .ecosystem-brand,.home-v3 .ecosystem-links a,.home-v3 .profile-nav nav a{color:#edf1e9}
+.home-v3 .ecosystem-links a[aria-current="page"]{border-color:#c3d8bc}
+.home-v3 .ecosystem-nav a:focus-visible,.home-v3 .profile-nav a:focus-visible{outline-color:#c3d8bc}
+}

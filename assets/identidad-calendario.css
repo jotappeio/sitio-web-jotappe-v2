@@ -44,3 +44,23 @@ body.calendar-space>main>header.calendar-hero p,body.calendar-space>main>header.
 body.calendar-space::before{background:linear-gradient(rgba(227,233,224,.64),rgba(216,227,219,.71)),url('/assets/archivo/60660.webp') center 60%/cover no-repeat}
 body.calendar-space main{background:rgba(248,246,240,.84)}
 @media print{body.calendar-space main{background:white}}
+
+/* MT-005.1: agenda mineral, tono tierra y oliva translúcido. */
+@media screen{
+body.calendar-space{color:#f4f0e2;color-scheme:dark}
+body.calendar-space::before{background:linear-gradient(rgba(30,38,30,.54),rgba(30,38,30,.67)),url('/assets/archivo/60660.webp') center 60%/cover no-repeat}
+body.calendar-space main{background:rgba(48,58,44,.80)}
+body.calendar-space>main>header.calendar-hero h1,body.calendar-space #list-title,body.calendar-space .month-group>h3,body.calendar-space .entry h4{color:#f4f0e2}
+body.calendar-space p,body.calendar-space>main>header.calendar-hero p,body.calendar-space>main>header.calendar-hero .calendar-kicker,body.calendar-space .month-group>p,body.calendar-space .week{color:#e0e5d5}
+body.calendar-space a{color:#e4d5a5}
+body.calendar-space button{color:#f4f0e2;border-color:#9aa68c}
+body.calendar-space .days button{border-color:transparent}
+body.calendar-space .days button.has-event{background:#66765b;border-bottom-color:#d4c89a}
+body.calendar-space .days button[aria-pressed=true],body.calendar-space .years [aria-pressed=true]{background:#e3d9ad;color:#253328}
+body.calendar-space .days button:hover:not([aria-pressed=true]){background:#56694e}
+body.calendar-space button:focus-visible,body.calendar-space a:focus-visible{outline-color:#e4d5a5}
+body.calendar-space .entry,body.calendar-space .month-group,body.calendar-space .list-head,body.calendar-space>main>header.calendar-hero{border-color:#89977d}
+body.calendar-space .ecosystem-nav{background:#20362f;color:#edf1e9;border-color:#526b5c}
+body.calendar-space .ecosystem-brand,body.calendar-space .ecosystem-links a{color:#edf1e9}
+body.calendar-space .ecosystem-links a[aria-current="page"]{border-color:#e4d5a5}
+}

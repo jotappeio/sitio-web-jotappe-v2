@@ -1,0 +1,8 @@
+/* MT-003: portada profesional, sin cambios de contenido. */
+.home-v3 .section-index{font-size:.7rem;letter-spacing:.04em;font-weight:500}
+.home-v3 .bento{gap:0}
+.home-v3 .area-card{background:transparent;box-shadow:none;border:0;border-left:1px solid #718078;border-radius:0;min-height:0;padding:20px 24px;justify-content:flex-start;gap:16px}
+.home-v3 .area-card:first-child{border-left:0}
+.home-v3 .experience-list article .tag{border:0;padding:0;border-radius:0}
+.home-v3 .project-card,.home-v3 .field-note{border-radius:0;box-shadow:none}
+@media(max-width:850px){.home-v3 .area-card{border-left:0;border-top:1px solid #718078;padding:22px 0}.home-v3 .area-card:first-child{border-top:0}}

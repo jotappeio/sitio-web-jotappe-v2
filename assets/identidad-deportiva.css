@@ -28,3 +28,16 @@ html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{di
 body.timing-space:not(.event-view) .sports-intro{max-width:53%;padding:clamp(24px,5vw,64px);position:relative}
 html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero h1{font-size:clamp(2rem,4.1vw,3.8rem);max-width:100%}
 @media(max-width:760px){html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{min-height:340px;background-image:linear-gradient(0deg,rgba(8,24,29,.98),rgba(8,24,29,.87) 25%,rgba(8,24,29,.14) 65%,rgba(8,24,29,.08)),url('/assets/archivo/60638.webp');background-position:center 39%;margin-bottom:22px}body.timing-space:not(.event-view) .sports-intro{max-width:100%;padding:20px!important}html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero h1{font-size:clamp(1.85rem,7vw,2.7rem);margin-bottom:8px}body.timing-space:not(.event-view) .sports-intro .sports-rule{margin-top:12px}}
+
+/* MT-005.1: fondo del portal solamente; no altera páginas de resultados. */
+body.timing-space:not(.event-view){background:#102d35;isolation:isolate;position:relative}
+body.timing-space:not(.event-view)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(8,24,29,.30),rgba(8,24,29,.48)),url('/assets/archivo/60638.webp') center 45%/cover no-repeat}
+body.timing-space:not(.event-view) main{width:min(1160px,calc(100% - clamp(28px,14vw,220px)));margin:24px auto;padding:0 0 24px;background:transparent}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{background-image:linear-gradient(90deg,rgba(8,24,29,.93),rgba(8,24,29,.66) 48%,rgba(8,24,29,.13)),url('/assets/archivo/60660.webp');background-position:center 55%;margin-bottom:18px}
+body.timing-space:not(.event-view) .portal-heading{margin:0;background:var(--panel);padding:22px clamp(16px,3vw,30px) 16px}
+body.timing-space:not(.event-view) #content{padding:0 clamp(16px,3vw,30px) 20px;background:var(--panel)}
+body.timing-space:not(.event-view) #content>article{margin-bottom:12px}
+body.timing-space:not(.event-view) #message:not(:empty){margin:0;padding:12px 20px;background:var(--panel)}
+body.timing-space:not(.event-view) #message:empty{display:none}
+@media(max-width:760px){body.timing-space:not(.event-view) main{width:calc(100% - 20px);margin:10px auto;padding:0 0 12px}html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{background-image:linear-gradient(0deg,rgba(8,24,29,.96),rgba(8,24,29,.70) 35%,rgba(8,24,29,.10) 80%),url('/assets/archivo/60660.webp');min-height:300px;margin-bottom:10px}body.timing-space:not(.event-view) .portal-heading{padding:18px 14px 12px}body.timing-space:not(.event-view) #content{padding:0 12px 14px}}
+@media print{body.timing-space:not(.event-view)::before{display:none}body.timing-space:not(.event-view) main{width:100%;margin:0}}

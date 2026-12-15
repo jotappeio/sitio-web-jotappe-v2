@@ -14,3 +14,13 @@
 /* Fotografía territorial propia, conserva composición y textos del perfil. */
 .home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(9,24,23,.93) 0%,rgba(9,24,23,.81) 35%,rgba(9,24,23,.28) 75%,rgba(9,24,23,.08) 100%),linear-gradient(0deg,rgba(9,24,23,.64),transparent 35%),url('/assets/archivo/60702.webp');background-size:cover;background-position:center 48%}
 @media(max-width:540px){.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(9,24,23,.89),rgba(9,24,23,.62)),linear-gradient(0deg,rgba(9,24,23,.55),transparent 60%),url('/assets/archivo/60702.webp');background-position:43% center}}
+
+/* MT-005.1: paisaje permanente detrás del contenido, independiente de portada. */
+body.home-v3{background:#263e39;isolation:isolate;position:relative}
+body.home-v3::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,30,27,.24),rgba(12,30,27,.36)),url('/assets/archivo/60702.webp') center center/cover no-repeat}
+.home-v3 main#contenido{width:min(1240px,calc(100% - clamp(24px,12vw,200px)));margin:22px auto 0;background:rgba(242,241,235,.96)}
+.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(8,20,18,.91),rgba(9,25,22,.68) 48%,rgba(12,29,23,.22)),linear-gradient(0deg,rgba(8,20,18,.62),transparent 45%),url('https://raw.githubusercontent.com/jotappeio/sitio-web-jotappe/main/assets/hero-bg.jpg')}
+.home-v3 .footer{width:min(1240px,calc(100% - clamp(24px,12vw,200px)));padding-inline:clamp(16px,3vw,36px);background:rgba(242,241,235,.96);margin-bottom:24px}
+@media(max-width:760px){.home-v3 main#contenido,.home-v3 .footer{width:calc(100% - 20px)}.home-v3 main#contenido{margin-top:10px}.home-v3 .hero-nature{background-position:58% center}.home-v3 .footer{margin-bottom:10px}}
+@media(max-width:540px){.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(8,20,18,.88),rgba(9,25,22,.65)),linear-gradient(0deg,rgba(8,20,18,.62),transparent 45%),url('https://raw.githubusercontent.com/jotappeio/sitio-web-jotappe/main/assets/hero-bg.jpg')}}
+@media print{body.home-v3::before{display:none}.home-v3 main#contenido,.home-v3 .footer{width:100%;margin:0;background:#fff}}

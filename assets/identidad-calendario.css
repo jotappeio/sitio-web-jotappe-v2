@@ -29,3 +29,13 @@ body.calendar-space>main>header.calendar-hero{background:#254a43;background-imag
 body.calendar-space>main>header.calendar-hero h1,body.calendar-space>main>header.calendar-hero p,body.calendar-space>main>header.calendar-hero .calendar-kicker{color:#fff}
 body.calendar-space>main>header.calendar-hero h1{font-size:clamp(1.9rem,4vw,3.2rem)}
 @media(max-width:760px){body.calendar-space>main>header.calendar-hero{min-height:145px;padding:18px 16px;background-image:linear-gradient(90deg,rgba(12,32,29,.93),rgba(12,32,29,.63)),url('/assets/archivo/60660.webp');background-position:center 65%;margin-bottom:12px}}
+
+/* MT-005.1: contexto permanente y agenda independiente, lectura prioritaria. */
+body.calendar-space{background:#254a43;isolation:isolate;position:relative}
+body.calendar-space::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,32,29,.18),rgba(12,32,29,.36)),url('/assets/archivo/60660.webp') center 60%/cover no-repeat}
+body.calendar-space main{width:min(1120px,calc(100% - clamp(24px,14vw,220px)));margin:24px auto;background:rgba(248,246,240,.97)}
+body.calendar-space>main>header.calendar-hero{background:none;color:#263b32;min-height:0;padding:0 0 18px;border-bottom:2px solid #50685a;margin:0 0 24px;display:block}
+body.calendar-space>main>header.calendar-hero h1{color:#263b32}
+body.calendar-space>main>header.calendar-hero p,body.calendar-space>main>header.calendar-hero .calendar-kicker{color:#526457}
+@media(max-width:760px){body.calendar-space main{width:calc(100% - 20px);margin:10px auto;padding:16px 12px 30px}body.calendar-space>main>header.calendar-hero{margin-bottom:10px;padding-bottom:14px}}
+@media print{body.calendar-space::before{display:none}body.calendar-space main{width:100%;margin:0;background:white}}

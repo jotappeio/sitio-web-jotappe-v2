@@ -31,5 +31,21 @@ body.calendar-space>main>header{padding-top:0}
 @media print{.ecosystem-nav,.profile-nav,.timing-portal-intro,.portal-heading{display:none!important}}
 body:not(.event-view) .event-original-brand{display:none}body.event-view .ecosystem-nav{display:none!important}
 
-/* MT-005 V0.2 — archivo fotográfico documental; no afecta resultados. */
-.home-v3 .territory-archive{margin:clamp(36px,6vw,84px) 0 32px}.home-v3 .territory-archive h2{font-size:clamp(1.8rem,3.6vw,3rem);margin:0 0 22px}.territory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.territory-grid figure,.calendar-landscape{margin:0;min-width:0}.territory-grid .territory-feature{grid-column:1/-1}.territory-grid img,.calendar-landscape img{display:block;width:100%;height:auto;object-fit:cover}.territory-grid .territory-feature img{aspect-ratio:16/7}.territory-grid figure:not(.territory-feature) img{aspect-ratio:4/3}.territory-grid figcaption,.calendar-landscape figcaption,.archive-credit{font:400 .78rem/1.5 system-ui,sans-serif;margin:8px 0;color:inherit;opacity:.85}.timing-portal-intro .timing-photo-main img{height:auto;aspect-ratio:16/10}.timing-portal-intro .timing-photo-secondary{margin:20px 0 0}.timing-portal-intro .timing-photo-secondary img{height:auto;max-height:190px;aspect-ratio:16/7;object-fit:cover}.calendar-landscape{margin-top:20px}.calendar-landscape img{height:clamp(100px,16vw,185px);object-position:center 62%}.event-view .timing-portal-intro{display:none!important}@media(max-width:600px){.territory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.territory-grid figure:last-child{grid-column:1/-1}.territory-grid .territory-feature img{aspect-ratio:4/3}.calendar-landscape img{height:116px}.timing-portal-intro .timing-photo-secondary img{max-height:160px}}
+
+/* MT-005 V0.3: fotografía como cabecera, no galería. */
+.ecosystem-nav{background:#f5f3ee;color:#172321;border-bottom:1px solid #cbd3cb}
+.ecosystem-nav .ecosystem-brand{color:#172321}
+.ecosystem-links a{color:#294e40}
+.ecosystem-links a[aria-current="page"]{color:#172321;border-color:#294e40}
+.ecosystem-nav a:focus-visible,.ecosystem-nav .ecosystem-brand:focus-visible{outline-color:#294e40}
+html[data-public-theme] body:not(.event-view) header.sports-hero{background:linear-gradient(90deg,rgba(10,24,23,.90),rgba(10,24,23,.65) 45%,rgba(10,24,23,.12)),url('/assets/archivo/60660.webp') center 56%/cover no-repeat;min-height:clamp(220px,32vw,365px);padding:clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;border:0;margin:0 0 28px;color:#fff}
+html[data-public-theme] body:not(.event-view) header.sports-hero h1{color:#fff;margin:0 0 12px;max-width:720px;font-size:clamp(2.15rem,5vw,3.7rem);overflow-wrap:normal}
+html[data-public-theme] body:not(.event-view) header.sports-hero p{color:#fff;max-width:32rem}
+html[data-public-theme] body:not(.event-view) header.sports-hero #theme-toggle{position:absolute;right:12px;top:12px;background:#172321d9;color:#fff;border-color:#ffffff80;margin:0}
+body:not(.event-view) .portal-heading{margin:0 0 12px}
+body:not(.event-view) #content>article{padding:22px 0;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px 28px}
+body:not(.event-view) #content>article>.event-card-thumbnail:not(.event-card-logo){object-fit:contain;max-height:260px}
+body.calendar-space>main>header.calendar-hero{background:linear-gradient(90deg,rgba(12,28,23,.88),rgba(12,28,23,.55) 55%,rgba(12,28,23,.15)),url('/assets/archivo/60682.webp') center 56%/cover no-repeat;color:white;padding:clamp(24px,4vw,44px);margin:0 0 24px;min-height:155px;display:flex;flex-direction:column;justify-content:center;border:0}
+body.calendar-space>main>header.calendar-hero h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.2rem);color:white}
+body.calendar-space>main>header.calendar-hero p{margin:0;color:white;max-width:36rem}
+@media(max-width:720px){.ecosystem-inner{gap:4px;padding:10px 0}.ecosystem-links{gap:4px 14px}.ecosystem-links a{font-size:.8rem;padding:4px 0}.home-v3 .profile-nav .masthead-inner{padding:6px 0}html[data-public-theme] body:not(.event-view) header.sports-hero{min-height:200px;padding:52px 20px 22px;background-position:60% 50%;margin-bottom:20px}body:not(.event-view) #content>article{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 0}body:not(.event-view) #content>article>.event-card-thumbnail{grid-column:1;grid-row:auto;max-height:230px}body.calendar-space>main>header.calendar-hero{min-height:130px;padding:20px 16px;margin-bottom:18px}.portal-heading{font-size:1.55rem}}

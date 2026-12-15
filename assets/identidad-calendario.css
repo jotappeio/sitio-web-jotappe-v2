@@ -1,0 +1,25 @@
+/* Agenda: prioridad a fechas y consulta, sin portada fotográfica. */
+body.calendar-space{background:#f8f6f0;color:#2d332e}
+body.calendar-space main{width:min(100%,1120px);padding:clamp(18px,4vw,40px) clamp(16px,4vw,40px) 50px}
+body.calendar-space>main>header.calendar-hero{background:none;color:#263b32;padding:0 0 20px;min-height:0;display:block;border-bottom:2px solid #50685a;margin:0 0 24px}
+body.calendar-space>main>header.calendar-hero h1{color:#263b32;font-family:Georgia,serif;letter-spacing:-.04em;font-size:clamp(2rem,4vw,3.6rem);margin:6px 0 8px}
+body.calendar-space>main>header.calendar-hero p{color:#526457;font-size:.95rem;margin:0}
+body.calendar-space .calendar-kicker{font-size:.7rem;font-weight:700;letter-spacing:.13em;color:#596e60}
+body.calendar-space .calendar-layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.5fr);gap:clamp(24px,5vw,60px);align-items:start}
+body.calendar-space .calendar-control{position:sticky;top:18px;border-top:3px solid #50685a;padding:16px 0}
+body.calendar-space .years button{border-radius:0;padding:6px 24px}
+body.calendar-space .days button.has-event{background:#e5ece3;border-bottom:2px solid #50685a}
+body.calendar-space .days button[aria-pressed=true]{background:#294e40;color:#fff}
+body.calendar-space .listing{margin:0;border-top:0}
+body.calendar-space .list-head{border-bottom:1px solid #b8c6ba;padding-bottom:12px}
+body.calendar-space #list-title{margin:0;font-size:clamp(1.5rem,3vw,2.2rem)}
+body.calendar-space .month-group{padding:20px 0;border-bottom:1px solid #b8c6ba}
+body.calendar-space .month-group>h3{font-size:1.7rem;margin:0 0 12px;color:#263b32}
+body.calendar-space .entry:has(img){grid-template-columns:90px minmax(0,1fr);gap:15px;align-items:center}
+body.calendar-space .entry img{aspect-ratio:4/3;width:100%;object-fit:contain}
+body.calendar-space .entry h4{font-size:clamp(1.1rem,2vw,1.5rem);margin:4px 0}
+body.calendar-space .entry p{font-size:.88rem;line-height:1.5;margin:3px 0}
+body.calendar-space .entry p:first-child{font-size:.72rem;font-weight:650;letter-spacing:.035em}
+body.calendar-space .entry a{font-size:.86rem;font-weight:600}
+body.calendar-space .month-group>p{font-size:.86rem;color:#59665c;margin:0}
+@media(max-width:760px){body.calendar-space .calendar-layout{grid-template-columns:1fr;gap:24px}body.calendar-space .calendar-control{position:static;padding:10px 0 0;border-top:0}body.calendar-space .days button{min-height:42px}body.calendar-space .month-group{padding:16px 0}body.calendar-space .entry:has(img){grid-template-columns:70px minmax(0,1fr);gap:12px}body.calendar-space .entry{padding:14px 0}body.calendar-space .entry a{padding:8px 0}body.calendar-space>main>header.calendar-hero{margin-bottom:14px;padding-bottom:14px}}

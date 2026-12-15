@@ -6,7 +6,7 @@
       "inicio": "2026-10-24",
       "fin": "2026-10-25"
     },
-    "imagen": null,
+    "imagen": "/assets/calendario-tri.svg",
     "enlace": "https://carreras.trainingcampchile.cl/actividades/163680"
   },
   {
@@ -16,7 +16,7 @@
       "inicio": "2027-01-16",
       "fin": "2027-01-16"
     },
-    "imagen": null,
+    "imagen": "/assets/calendario-trail.svg",
     "enlace": "https://welcu.com/fundacion-vida-en-movimiento/-1lhl"
   },
   {
@@ -26,7 +26,7 @@
       "inicio": "2027-01-23",
       "fin": "2027-01-24"
     },
-    "imagen": null,
+    "imagen": "/assets/calendario-trail.svg",
     "enlace": "https://welcu.com/backyard-ultra-linares/backyard-ultra-linares"
   },
   {
@@ -36,7 +36,7 @@
       "inicio": "2027-03-03",
       "fin": "2027-03-07"
     },
-    "imagen": null,
+    "imagen": "/assets/calendario-mtb.svg",
     "enlace": "https://welcu.com/transandes-challenge/transandes-challenge-2027"
   },
   {
@@ -46,7 +46,7 @@
       "inicio": "2027-03-13",
       "fin": "2027-03-13"
     },
-    "imagen": null,
+    "imagen": "/assets/calendario-trail.svg",
     "enlace": "https://welcu.com/lse-latitud-sur/merrell-andes-mountain-skyrace-2027"
   },
   {
@@ -56,7 +56,7 @@
       "inicio": "2027-04-04",
       "fin": "2027-04-04"
     },
-    "imagen": null,
+    "imagen": "/assets/calendario-running.svg",
     "enlace": "https://santiago21k.cl/"
   },
   {
@@ -66,7 +66,7 @@
       "inicio": "2027-04-10",
       "fin": "2027-04-10"
     },
-    "imagen": null,
+    "imagen": "/assets/calendario-trail.svg",
     "enlace": "https://welcu.com/fundacion-vida-en-movimiento/-1oh8"
   },
   {
@@ -76,7 +76,7 @@
       "inicio": "2027-04-17",
       "fin": "2027-04-17"
     },
-    "imagen": null,
+    "imagen": "/assets/calendario-trail.svg",
     "enlace": "https://welcu.com/almahue-trail/almahue-trail"
   },
   {
@@ -86,7 +86,7 @@
       "inicio": "2027-05-01",
       "fin": "2027-05-01"
     },
-    "imagen": null,
+    "imagen": "/assets/calendario-trail.svg",
     "enlace": "https://welcu.com/patagoniacamp/patagonia-camp-cup-2027"
   }
 ]

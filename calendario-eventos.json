@@ -1,0 +1,92 @@
+[
+  {
+    "nombre": "Triatlón de Colbún",
+    "tipo": "Triatlón",
+    "fecha": {
+      "inicio": "2026-10-24",
+      "fin": "2026-10-25"
+    },
+    "imagen": null,
+    "enlace": "https://carreras.trainingcampchile.cl/actividades/163680"
+  },
+  {
+    "nombre": "Kutralkura Trail",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-01-16",
+      "fin": "2027-01-16"
+    },
+    "imagen": null,
+    "enlace": "https://welcu.com/fundacion-vida-en-movimiento/-1lhl"
+  },
+  {
+    "nombre": "Backyard Ultra Linares",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-01-23",
+      "fin": "2027-01-24"
+    },
+    "imagen": null,
+    "enlace": "https://welcu.com/backyard-ultra-linares/backyard-ultra-linares"
+  },
+  {
+    "nombre": "Transandes Challenge",
+    "tipo": "MTB",
+    "fecha": {
+      "inicio": "2027-03-03",
+      "fin": "2027-03-07"
+    },
+    "imagen": null,
+    "enlace": "https://welcu.com/transandes-challenge/transandes-challenge-2027"
+  },
+  {
+    "nombre": "Merrell Andes Mountain SkyRace",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-03-13",
+      "fin": "2027-03-13"
+    },
+    "imagen": null,
+    "enlace": "https://welcu.com/lse-latitud-sur/merrell-andes-mountain-skyrace-2027"
+  },
+  {
+    "nombre": "STGO21K by ASICS",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-04-04",
+      "fin": "2027-04-04"
+    },
+    "imagen": null,
+    "enlace": "https://santiago21k.cl/"
+  },
+  {
+    "nombre": "Trail Malalcahuello by Corralco",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-04-10",
+      "fin": "2027-04-10"
+    },
+    "imagen": null,
+    "enlace": "https://welcu.com/fundacion-vida-en-movimiento/-1oh8"
+  },
+  {
+    "nombre": "Almahue Trail",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-04-17",
+      "fin": "2027-04-17"
+    },
+    "imagen": null,
+    "enlace": "https://welcu.com/almahue-trail/almahue-trail"
+  },
+  {
+    "nombre": "Patagonia Camp Cup",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-05-01",
+      "fin": "2027-05-01"
+    },
+    "imagen": null,
+    "enlace": "https://welcu.com/patagoniacamp/patagonia-camp-cup-2027"
+  }
+]

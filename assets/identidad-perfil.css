@@ -64,3 +64,6 @@ body.home-v3{--ink:#f8faf5;--soft:#eef3eb;font-family:system-ui,-apple-system,Bl
 .home-v3 .project-foot,.home-v3 .timing-reference a,.home-v3 .contact-links a{font-size:.96rem;font-weight:650;color:#e3f0d7;text-decoration:underline;text-underline-offset:4px}
 .home-v3 a:focus-visible{outline-color:#e3f0d7}
 }
+
+/* Naturalidad editorial: retirar columnas y espacios reservados a rótulos eliminados. */
+.home-v3 .experience-list article{grid-template-columns:150px minmax(0,1fr);gap:24px}.home-v3 .section-heading h2,.home-v3 .section-side h2{margin-top:0}.home-v3 .area-card{justify-content:center}.home-v3 .timing-reference:has(a[hidden]){display:none}.home-v3 .project-copy p{min-height:0}.home-v3 .hero-copy h1{margin-top:0}@media(max-width:760px){.home-v3 .experience-list article{grid-template-columns:110px minmax(0,1fr);gap:14px}}@media(max-width:540px){.home-v3 .experience-list article{grid-template-columns:1fr;gap:7px}}

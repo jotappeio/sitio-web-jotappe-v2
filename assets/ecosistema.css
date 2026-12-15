@@ -29,3 +29,4 @@ body.calendar-space>main>header nav{float:none}
 body.calendar-space>main>header{padding-top:0}
 @media(max-width:760px){.ecosystem-inner{align-items:flex-start;flex-direction:column;gap:3px;padding:12px 0;width:calc(100% - 32px)}.ecosystem-links{gap:4px 16px}.ecosystem-links a{font-size:.82rem;min-height:40px;display:flex;align-items:center}.home-v3 .profile-nav nav{justify-content:flex-start;gap:4px 14px}.home-v3 .profile-nav nav a{font-size:.76rem}.timing-portal-intro{grid-template-columns:1fr;gap:18px}.timing-portal-intro img{height:clamp(180px,55vw,300px)}}
 @media print{.ecosystem-nav,.profile-nav,.timing-portal-intro,.portal-heading{display:none!important}}
+body:not(.event-view) .event-original-brand{display:none}body.event-view .ecosystem-nav{display:none!important}

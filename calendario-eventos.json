@@ -7,7 +7,63 @@
       "fin": "2026-10-25"
     },
     "imagen": "/assets/calendario-tri.svg",
-    "enlace": "https://carreras.trainingcampchile.cl/actividades/163680"
+    "enlace": "https://carreras.trainingcampchile.cl/actividades/163680",
+    "localidad": "Colbún"
+  },
+  {
+    "nombre": "Desafío de Mar a Cordillera Illapel",
+    "tipo": "MTB",
+    "fecha": {
+      "inicio": "2027-01-08",
+      "fin": "2027-01-10"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://eventos.portalanfibio.cl/grupo/3",
+    "localidad": "Illapel"
+  },
+  {
+    "nombre": "Selva Costera Ultra Trail",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-01-09",
+      "fin": "2027-01-09"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://corre.cl/evento/12113",
+    "localidad": "San Juan de la Costa"
+  },
+  {
+    "nombre": "Corrida Canal Ifarle",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-01-10",
+      "fin": "2027-01-10"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://ticketnexo.cl/evento/corridacanalifarle/",
+    "localidad": "Talcahuano"
+  },
+  {
+    "nombre": "Itaú IRONMAN 70.3 Pucón",
+    "tipo": "Triatlón",
+    "fecha": {
+      "inicio": "2027-01-10",
+      "fin": "2027-01-10"
+    },
+    "imagen": "/assets/calendario-tri.svg",
+    "enlace": "https://municipalidadpucon.cl/?p=62783",
+    "localidad": "Pucón"
+  },
+  {
+    "nombre": "Brevet Fest Valdivia",
+    "tipo": "Ciclismo",
+    "fecha": {
+      "inicio": "2027-01-15",
+      "fin": "2027-01-17"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://www.bicineta.cl/eventos/2132",
+    "localidad": "Valdivia"
   },
   {
     "nombre": "Kutralkura Trail",
@@ -17,7 +73,41 @@
       "fin": "2027-01-16"
     },
     "imagen": "/assets/calendario-trail.svg",
-    "enlace": "https://welcu.com/fundacion-vida-en-movimiento/-1lhl"
+    "enlace": "https://welcu.com/fundacion-vida-en-movimiento/-1lhl",
+    "localidad": "Vilcún"
+  },
+  {
+    "nombre": "Rally Costero Purranque",
+    "tipo": "MTB",
+    "fecha": {
+      "inicio": "2027-01-17",
+      "fin": "2027-01-17"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://match-sport.com/evento.php?id=4",
+    "localidad": "Purranque"
+  },
+  {
+    "nombre": "Desafío de los Canales Aguas Abiertas",
+    "tipo": "Aguas abiertas",
+    "fecha": {
+      "inicio": "2027-01-22",
+      "fin": "2027-01-23"
+    },
+    "imagen": "/assets/calendario-swim.svg",
+    "enlace": "https://www.guca.cl/att_tickets/public/e/746/desafio-de-los-canales-aguas-abiertas-san-juan-dalcahue-2027",
+    "localidad": "Dalcahue"
+  },
+  {
+    "nombre": "16.ª MTB Ruta de los Valles",
+    "tipo": "MTB",
+    "fecha": {
+      "inicio": "2027-01-23",
+      "fin": "2027-01-24"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://cronometrajeinstantaneo.com/sitios/ruta-de-los-valles-2027",
+    "localidad": "Futaleufú"
   },
   {
     "nombre": "Backyard Ultra Linares",
@@ -27,7 +117,206 @@
       "fin": "2027-01-24"
     },
     "imagen": "/assets/calendario-trail.svg",
-    "enlace": "https://welcu.com/backyard-ultra-linares/backyard-ultra-linares"
+    "enlace": "https://welcu.com/backyard-ultra-linares/backyard-ultra-linares",
+    "localidad": "Linares"
+  },
+  {
+    "nombre": "Desafío Sur Open Water — Licán Ray",
+    "tipo": "Aguas abiertas",
+    "fecha": {
+      "inicio": "2027-01-23",
+      "fin": "2027-01-23"
+    },
+    "imagen": "/assets/calendario-swim.svg",
+    "enlace": "https://tusdesafios.com/events/desafio-sur-open-water-fecha-1-2027",
+    "localidad": "Villarrica"
+  },
+  {
+    "nombre": "Media Maratón Puerto Montt",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-01-24",
+      "fin": "2027-01-24"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://21kpuertomontt.cl/inscripcion",
+    "localidad": "Puerto Montt"
+  },
+  {
+    "nombre": "Navarino Trail",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-01-24",
+      "fin": "2027-01-24"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://www.navarinotrail.com/",
+    "localidad": "Puerto Williams"
+  },
+  {
+    "nombre": "International Cup XCO — Nevados de Chillán",
+    "tipo": "MTB",
+    "fecha": {
+      "inicio": "2027-01-29",
+      "fin": "2027-01-31"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://www.uci.org/competition-details/2027/MTB/80445",
+    "localidad": "Pinto"
+  },
+  {
+    "nombre": "Desafío Sur Open Water — Villarrica",
+    "tipo": "Aguas abiertas",
+    "fecha": {
+      "inicio": "2027-01-30",
+      "fin": "2027-01-30"
+    },
+    "imagen": "/assets/calendario-swim.svg",
+    "enlace": "https://guca.cl/att_tickets/public/e/844/desafio-sur-open-water-2027",
+    "localidad": "Villarrica"
+  },
+  {
+    "nombre": "Forest Gravel Race — River",
+    "tipo": "Gravel",
+    "fecha": {
+      "inicio": "2027-01-30",
+      "fin": "2027-01-31"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://www.forestgravelraceseries.com/",
+    "localidad": "San Pedro de la Paz"
+  },
+  {
+    "nombre": "La Serena Trail Marathon",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-01-30",
+      "fin": "2027-01-30"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://www.laserenatrailrun.cl/actividades/164754",
+    "localidad": "La Serena"
+  },
+  {
+    "nombre": "Azuda MTB Pichidegua",
+    "tipo": "MTB",
+    "fecha": {
+      "inicio": "2027-01-31",
+      "fin": "2027-01-31"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://welcu.com/azuda-mtb",
+    "localidad": "Pichidegua"
+  },
+  {
+    "nombre": "Ramal Contulmo MTB Race",
+    "tipo": "MTB",
+    "fecha": {
+      "inicio": "2027-01-31",
+      "fin": "2027-01-31"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://guca.cl/att_tickets/public/e/834/ramal-contulmo-mtb-race-2027",
+    "localidad": "Contulmo"
+  },
+  {
+    "nombre": "Brevet 400 de Mar a Bosque de Quilin",
+    "tipo": "Ciclismo",
+    "fecha": {
+      "inicio": "2027-02-06",
+      "fin": "2027-02-07"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://welcu.com/ciclismoenvaldivia/brm400demarabosquedequilin",
+    "localidad": "Valdivia"
+  },
+  {
+    "nombre": "Futangue Challenge by ASICS",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-02-06",
+      "fin": "2027-02-06"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://efluj.com/sporthub/events/futangue-challenge-by-asics-2027",
+    "localidad": "Lago Ranco"
+  },
+  {
+    "nombre": "Valdivia Un Solo Trail",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-02-07",
+      "fin": "2027-02-07"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://guca.cl/att_tickets/public/e/848/valdivia-un-solo-trail",
+    "localidad": "Valdivia"
+  },
+  {
+    "nombre": "Media Maratón Montaña Activa",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-02-14",
+      "fin": "2027-02-14"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://guca.cl/att_tickets/public/e/843/medio-maraton-montana-activa-2027",
+    "localidad": "Teno"
+  },
+  {
+    "nombre": "New Balance Race Series — Frutillar",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-02-14",
+      "fin": "2027-02-14"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://efluj.com/sporthub/events/new-balance-race-series-2027-frutillar",
+    "localidad": "Frutillar"
+  },
+  {
+    "nombre": "La Vuelta del Puma",
+    "tipo": "Ciclismo",
+    "fecha": {
+      "inicio": "2027-02-20",
+      "fin": "2027-02-20"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://tusdesafios.com/events/la-vuelta-del-puma-2027",
+    "localidad": "Corral"
+  },
+  {
+    "nombre": "Triatlón Caburgua",
+    "tipo": "Triatlón",
+    "fecha": {
+      "inicio": "2027-02-20",
+      "fin": "2027-02-21"
+    },
+    "imagen": "/assets/calendario-tri.svg",
+    "enlace": "https://www.trichile.cl/?q=Noticia_Se_parte_de_la_4_version_del_Triatlon_de_Caburgua",
+    "localidad": "Pucón"
+  },
+  {
+    "nombre": "Media Maratón Golfo de Arauco",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-02-21",
+      "fin": "2027-02-21"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://guca.cl/att_tickets/public/e/846/media-maraton-golfo-de-arauco-2027",
+    "localidad": "Arauco"
+  },
+  {
+    "nombre": "Puesco Trail",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-02-26",
+      "fin": "2027-02-27"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://welcu.com/puesco-trail/puesco-trail-2027",
+    "localidad": "Curarrehue"
   },
   {
     "nombre": "Transandes Challenge",
@@ -37,7 +326,41 @@
       "fin": "2027-03-07"
     },
     "imagen": "/assets/calendario-mtb.svg",
-    "enlace": "https://welcu.com/transandes-challenge/transandes-challenge-2027"
+    "enlace": "https://welcu.com/transandes-challenge/transandes-challenge-2027",
+    "localidad": "Pucón"
+  },
+  {
+    "nombre": "Final Frontier Patagonia",
+    "tipo": "Gravel",
+    "fecha": {
+      "inicio": "2027-03-06",
+      "fin": "2027-03-06"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://finalfrontierpatagonia.com/es/",
+    "localidad": "Puerto Varas"
+  },
+  {
+    "nombre": "Rally Iloca",
+    "tipo": "Gravel",
+    "fecha": {
+      "inicio": "2027-03-06",
+      "fin": "2027-03-06"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://guca.cl/att_tickets/public/e/854/rally-iloca-2027",
+    "localidad": "Licantén"
+  },
+  {
+    "nombre": "Medio Maratón de Concepción",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-03-07",
+      "fin": "2027-03-07"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://mediomaratonconcepcion.cl/",
+    "localidad": "Concepción"
   },
   {
     "nombre": "Merrell Andes Mountain SkyRace",
@@ -47,7 +370,74 @@
       "fin": "2027-03-13"
     },
     "imagen": "/assets/calendario-trail.svg",
-    "enlace": "https://welcu.com/lse-latitud-sur/merrell-andes-mountain-skyrace-2027"
+    "enlace": "https://welcu.com/lse-latitud-sur/merrell-andes-mountain-skyrace-2027",
+    "localidad": "Lo Barnechea"
+  },
+  {
+    "nombre": "Volcánica Experience Ultra Trail",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-03-13",
+      "fin": "2027-03-13"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://www.guca.cl/att_tickets/public/e/772/volcanica-experience-ultra-trail",
+    "localidad": "Pucón"
+  },
+  {
+    "nombre": "L’Étape Pucón by Tour de France",
+    "tipo": "Ciclismo",
+    "fecha": {
+      "inicio": "2027-03-21",
+      "fin": "2027-03-21"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://pucon.letapeseries.com/",
+    "localidad": "Pucón"
+  },
+  {
+    "nombre": "Maratón de Temuco",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-03-21",
+      "fin": "2027-03-21"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://corporaciondeportivatemuco.cl/uncategorized/se-abren-las-inscripciones-para-la-maraton-de-temuco-2027/",
+    "localidad": "Temuco"
+  },
+  {
+    "nombre": "Gran Fondo Puchuncaví",
+    "tipo": "Ciclismo",
+    "fecha": {
+      "inicio": "2027-04-03",
+      "fin": "2027-04-03"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://www.guca.cl/att_tickets/public/e/756/gfp-2027",
+    "localidad": "Puchuncaví"
+  },
+  {
+    "nombre": "Atacama Crossing",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-04-04",
+      "fin": "2027-04-10"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://www.racingtheplanet.com/chile/itinerary",
+    "localidad": "San Pedro de Atacama"
+  },
+  {
+    "nombre": "Itaú Medio Maratón de Viña",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-04-04",
+      "fin": "2027-04-04"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://mediomaratonvina.cl/",
+    "localidad": "Reñaca"
   },
   {
     "nombre": "STGO21K by ASICS",
@@ -57,7 +447,19 @@
       "fin": "2027-04-04"
     },
     "imagen": "/assets/calendario-running.svg",
-    "enlace": "https://santiago21k.cl/"
+    "enlace": "https://santiago21k.cl/",
+    "localidad": "Ñuñoa"
+  },
+  {
+    "nombre": "Forest Gravel Race — Wild",
+    "tipo": "Gravel",
+    "fecha": {
+      "inicio": "2027-04-10",
+      "fin": "2027-04-11"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://www.forestgravelraceseries.com/",
+    "localidad": "Cabrero"
   },
   {
     "nombre": "Trail Malalcahuello by Corralco",
@@ -67,7 +469,19 @@
       "fin": "2027-04-10"
     },
     "imagen": "/assets/calendario-trail.svg",
-    "enlace": "https://welcu.com/fundacion-vida-en-movimiento/-1oh8"
+    "enlace": "https://welcu.com/fundacion-vida-en-movimiento/-1oh8",
+    "localidad": "Curacautín"
+  },
+  {
+    "nombre": "Media Maratón Viña Santa Cruz",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-04-11",
+      "fin": "2027-04-11"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://vinasantacruz.cl/media-maraton",
+    "localidad": "Lolol"
   },
   {
     "nombre": "Almahue Trail",
@@ -77,7 +491,41 @@
       "fin": "2027-04-17"
     },
     "imagen": "/assets/calendario-trail.svg",
-    "enlace": "https://welcu.com/almahue-trail/almahue-trail"
+    "enlace": "https://welcu.com/almahue-trail/almahue-trail",
+    "localidad": "Pichidegua"
+  },
+  {
+    "nombre": "Gran Fondo Curacaví",
+    "tipo": "Ciclismo",
+    "fecha": {
+      "inicio": "2027-04-18",
+      "fin": "2027-04-18"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://welcu.com/epic-rides-chile-spa/gran-fondo-curacavi-2027",
+    "localidad": "Curacaví"
+  },
+  {
+    "nombre": "Patagonia Running Festival",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-04-24",
+      "fin": "2027-04-24"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://www.patagoniarunningfestival.com/inforutas/",
+    "localidad": "Torres del Paine"
+  },
+  {
+    "nombre": "Desafío Quillayquén",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-04-30",
+      "fin": "2027-05-01"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://welcu.com/desnivel-positivo/desafio-quillayquen-7",
+    "localidad": "Coltauco"
   },
   {
     "nombre": "Patagonia Camp Cup",
@@ -87,6 +535,139 @@
       "fin": "2027-05-01"
     },
     "imagen": "/assets/calendario-trail.svg",
-    "enlace": "https://welcu.com/patagoniacamp/patagonia-camp-cup-2027"
+    "enlace": "https://welcu.com/patagoniacamp/patagonia-camp-cup-2027",
+    "localidad": "Torres del Paine"
+  },
+  {
+    "nombre": "Itaú Maratón de Santiago",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-05-16",
+      "fin": "2027-05-16"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://maratondesantiago.cl/",
+    "localidad": "Santiago"
+  },
+  {
+    "nombre": "Atacama Challenger",
+    "tipo": "MTB",
+    "fecha": {
+      "inicio": "2027-05-21",
+      "fin": "2027-05-23"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://atacamachallenger.cl/",
+    "localidad": "San Pedro de Atacama"
+  },
+  {
+    "nombre": "Santiago Trail Race",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-05-29",
+      "fin": "2027-05-29"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://welcu.com/lse-latitud-sur/santiago-trail-race-2027",
+    "localidad": "Las Condes"
+  },
+  {
+    "nombre": "Torrencial Chile by UTMB",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-06-24",
+      "fin": "2027-06-27"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://torrencial.utmb.world/es",
+    "localidad": "Valdivia"
+  },
+  {
+    "nombre": "Volcano Marathon Rapa Nui",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-06-27",
+      "fin": "2027-06-27"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://www.volcanomarathon.com/",
+    "localidad": "Isla de Pascua"
+  },
+  {
+    "nombre": "Patagonian International Marathon",
+    "tipo": "Running",
+    "fecha": {
+      "inicio": "2027-09-04",
+      "fin": "2027-09-05"
+    },
+    "imagen": "/assets/calendario-running.svg",
+    "enlace": "https://www.patagonianinternationalmarathon.com/registration-2027",
+    "localidad": "Torres del Paine"
+  },
+  {
+    "nombre": "Desafío Chile by La Vuelta",
+    "tipo": "Ciclismo",
+    "fecha": {
+      "inicio": "2027-09-05",
+      "fin": "2027-09-05"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://inscripciones.ticketrocket.cl/es/evento/pre-inscripcion-desafio-chile-by-la-vuelta-",
+    "localidad": "Santa Cruz"
+  },
+  {
+    "nombre": "Ultra Paine",
+    "tipo": "Trail running",
+    "fecha": {
+      "inicio": "2027-09-25",
+      "fin": "2027-09-25"
+    },
+    "imagen": "/assets/calendario-trail.svg",
+    "enlace": "https://www.ultrapaine.com/es/registration-2027",
+    "localidad": "Torres del Paine"
+  },
+  {
+    "nombre": "Itaú 5150 Triathlon Coquimbo",
+    "tipo": "Triatlón",
+    "fecha": {
+      "inicio": "2027-10-03",
+      "fin": "2027-10-03"
+    },
+    "imagen": "/assets/calendario-tri.svg",
+    "enlace": "https://web.rockthesport.com/es/event/itau-5150-coquimbo-2027",
+    "localidad": "Coquimbo"
+  },
+  {
+    "nombre": "T50 Iquique Cup",
+    "tipo": "Triatlón",
+    "fecha": {
+      "inicio": "2027-10-23",
+      "fin": "2027-10-24"
+    },
+    "imagen": "/assets/calendario-tri.svg",
+    "enlace": "https://triathlon.org/events/2027-t50-iquique-cup",
+    "localidad": "Iquique"
+  },
+  {
+    "nombre": "T50 San Pedro de la Paz Cup",
+    "tipo": "Triatlón",
+    "fecha": {
+      "inicio": "2027-10-30",
+      "fin": "2027-10-31"
+    },
+    "imagen": "/assets/calendario-tri.svg",
+    "enlace": "https://triathlon.org/events/2027-t50-san-pedro-de-la-paz-cup",
+    "localidad": "San Pedro de la Paz"
+  },
+  {
+    "nombre": "Across Andes Volcano27",
+    "tipo": "Ciclismo",
+    "fecha": {
+      "inicio": "2027-11-21",
+      "fin": "2027-11-26"
+    },
+    "imagen": "/assets/calendario-mtb.svg",
+    "enlace": "https://acrossandes.cc/",
+    "localidad": "Pucón"
   }
 ]

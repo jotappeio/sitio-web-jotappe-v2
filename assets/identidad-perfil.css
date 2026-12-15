@@ -10,3 +10,7 @@
 .home-v3 .project-section{background:#e8eae1}
 .home-v3 .experience-list article{padding-block:24px}
 @media(max-width:600px){.home-v3 .profile-nav nav{gap:4px 14px}.home-v3 .hero-layout{padding-top:40px;padding-bottom:72px}.home-v3 .experience-list article{padding-block:18px}.home-v3 .project-copy{padding:14px 0}}
+
+/* Fotografía territorial propia, conserva composición y textos del perfil. */
+.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(9,24,23,.93) 0%,rgba(9,24,23,.81) 35%,rgba(9,24,23,.28) 75%,rgba(9,24,23,.08) 100%),linear-gradient(0deg,rgba(9,24,23,.64),transparent 35%),url('/assets/archivo/60702.webp');background-size:cover;background-position:center 48%}
+@media(max-width:540px){.home-v3 .hero-nature{background-image:linear-gradient(90deg,rgba(9,24,23,.89),rgba(9,24,23,.62)),linear-gradient(0deg,rgba(9,24,23,.55),transparent 60%),url('/assets/archivo/60702.webp');background-position:43% center}}

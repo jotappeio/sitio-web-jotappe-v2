@@ -23,3 +23,9 @@ body.calendar-space .entry p:first-child{font-size:.72rem;font-weight:650;letter
 body.calendar-space .entry a{font-size:.86rem;font-weight:600}
 body.calendar-space .month-group>p{font-size:.86rem;color:#59665c;margin:0}
 @media(max-width:760px){body.calendar-space .calendar-layout{grid-template-columns:1fr;gap:24px}body.calendar-space .calendar-control{position:static;padding:10px 0 0;border-top:0}body.calendar-space .days button{min-height:42px}body.calendar-space .month-group{padding:16px 0}body.calendar-space .entry:has(img){grid-template-columns:70px minmax(0,1fr);gap:12px}body.calendar-space .entry{padding:14px 0}body.calendar-space .entry a{padding:8px 0}body.calendar-space>main>header.calendar-hero{margin-bottom:14px;padding-bottom:14px}}
+
+/* Franja contextual de la agenda: no se atribuye la foto a una competencia del listado. */
+body.calendar-space>main>header.calendar-hero{background:#254a43;background-image:linear-gradient(90deg,rgba(12,32,29,.94),rgba(12,32,29,.72) 43%,rgba(12,32,29,.15) 100%),url('/assets/archivo/60660.webp');background-size:cover;background-position:center 64%;padding:clamp(22px,3.5vw,38px);min-height:170px;border:0;color:#fff;display:flex;flex-direction:column;justify-content:center}
+body.calendar-space>main>header.calendar-hero h1,body.calendar-space>main>header.calendar-hero p,body.calendar-space>main>header.calendar-hero .calendar-kicker{color:#fff}
+body.calendar-space>main>header.calendar-hero h1{font-size:clamp(1.9rem,4vw,3.2rem)}
+@media(max-width:760px){body.calendar-space>main>header.calendar-hero{min-height:145px;padding:18px 16px;background-image:linear-gradient(90deg,rgba(12,32,29,.93),rgba(12,32,29,.63)),url('/assets/archivo/60660.webp');background-position:center 65%;margin-bottom:12px}}

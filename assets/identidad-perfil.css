@@ -1,0 +1,12 @@
+/* Continuidad documental: sin fotografía añadida ni alteración de contenidos. */
+.home-v3 .profile-nav{position:relative}
+.home-v3 .area-symbol,.home-v3 .area-top>span:first-child{display:none}
+.home-v3 .area-top{display:none}
+.home-v3 .section .section-index{letter-spacing:.07em}
+.home-v3 .profile-body .large-copy{font-family:Georgia,serif;font-weight:400;line-height:1.5}
+.home-v3 .project-card,.home-v3 .field-note{background:transparent;border:0}
+.home-v3 .project-copy{padding:20px 0}
+.home-v3 .field-note figcaption{padding:12px 0}
+.home-v3 .project-section{background:#e8eae1}
+.home-v3 .experience-list article{padding-block:24px}
+@media(max-width:600px){.home-v3 .profile-nav nav{gap:4px 14px}.home-v3 .hero-layout{padding-top:40px;padding-bottom:72px}.home-v3 .experience-list article{padding-block:18px}.home-v3 .project-copy{padding:14px 0}}

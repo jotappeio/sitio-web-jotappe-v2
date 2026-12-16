@@ -98,3 +98,20 @@ html[data-public-theme] body.timing-space:not(.event-view) #content>label>select
 html[data-public-theme] body.timing-space:not(.event-view) #content>label>select option{background:#203b40;color:#f8fbf9}
 html[data-public-theme] body.timing-space:not(.event-view) #content>label>select:focus-visible{outline:2px solid #cbf3e2;outline-offset:3px}
 }
+
+/* MT-006.1: ritmo editorial deportivo, exclusivo del directorio. */
+@media screen{
+html[data-public-theme] body.timing-space:not(.event-view){font-family:'DM Sans',system-ui,sans-serif}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{min-height:clamp(280px,32vw,410px);background-image:linear-gradient(90deg,rgba(8,24,29,.79),rgba(8,24,29,.43) 55%,rgba(8,24,29,.04)),url('/assets/archivo/60660.webp')}
+body.timing-space:not(.event-view) .sports-intro{max-width:85%;padding:clamp(24px,4vw,52px)}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero h1{font-size:clamp(2rem,3.5vw,3.3rem);font-weight:600;letter-spacing:-.035em;margin-bottom:10px;line-height:1.12}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero p{font-size:1.05rem;max-width:36em}
+body.timing-space:not(.event-view) .portal-heading{font-size:clamp(1.4rem,2.3vw,1.9rem);font-weight:600;padding-top:28px;padding-bottom:8px}
+body.timing-space:not(.event-view) #content>article h2{font-size:clamp(1.25rem,2.1vw,1.8rem);font-weight:650;letter-spacing:-.025em;line-height:1.25}
+body.timing-space:not(.event-view) #content>article p{font-size:1rem;line-height:1.5;color:#e4efeb}
+body.timing-space:not(.event-view) #content>article small{font-size:.83rem;letter-spacing:.02em;font-weight:500}
+html[data-public-theme] body.timing-space:not(.event-view) #content>article a{background:transparent;color:#d5f4e7;border:1px solid #77918d;border-radius:4px;font-weight:600;padding:9px 14px}
+html[data-public-theme] body.timing-space:not(.event-view) #content>article a:hover{background:#cbf3e2;color:#102d35}
+html[data-public-theme] body.timing-space:not(.event-view) #content>label:has(>select){font-size:.85rem;color:#c9d9d5;margin-bottom:4px}
+@media(max-width:760px){html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{min-height:280px;background-image:linear-gradient(0deg,rgba(8,24,29,.94),rgba(8,24,29,.42) 55%,rgba(8,24,29,.05)),url('/assets/archivo/60660.webp')}.sports-intro{max-width:100%!important}}
+}

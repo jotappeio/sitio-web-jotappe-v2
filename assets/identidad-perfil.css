@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
 /* Continuidad documental: sin fotografía añadida ni alteración de contenidos. */
 .home-v3 .profile-nav{position:relative}
 .home-v3 .area-symbol,.home-v3 .area-top>span:first-child{display:none}
@@ -67,3 +68,27 @@ body.home-v3{--ink:#f8faf5;--soft:#eef3eb;font-family:system-ui,-apple-system,Bl
 
 /* Naturalidad editorial: retirar columnas y espacios reservados a rótulos eliminados. */
 .home-v3 .experience-list article{grid-template-columns:150px minmax(0,1fr);gap:24px}.home-v3 .section-heading h2,.home-v3 .section-side h2{margin-top:0}.home-v3 .area-card{justify-content:center}.home-v3 .timing-reference:has(a[hidden]){display:none}.home-v3 .project-copy p{min-height:0}.home-v3 .hero-copy h1{margin-top:0}@media(max-width:760px){.home-v3 .experience-list article{grid-template-columns:110px minmax(0,1fr);gap:14px}}@media(max-width:540px){.home-v3 .experience-list article{grid-template-columns:1fr;gap:7px}}
+
+/* MT-006 propuesta 3: continuidad territorial */
+@media screen{
+body.home-v3{font-family:'Source Sans 3',system-ui,sans-serif;font-size:18px}
+.home-v3 h1,.home-v3 h2,.home-v3 .project-copy h3{font-family:'Source Sans 3',system-ui,sans-serif;font-weight:600;letter-spacing:-.025em}
+.home-v3 main#contenido,.home-v3 .footer{background:rgba(25,44,39,.86)}
+.home-v3 .project-photo,.home-v3 .project-card-portrait .project-photo{height:auto;aspect-ratio:auto;overflow:visible}
+.home-v3 .project-photo img,.home-v3 .field-note img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+.home-v3 .field-notes{align-items:start}
+.home-v3 .field-note figcaption{font-size:1rem;line-height:1.55}
+.home-v3 .field-note span,.home-v3 .project-copy p,.home-v3 .education-item p{font-size:1.05rem}
+.home-v3 .profile-body .large-copy{font-family:inherit}
+.home-v3 .hero-summary,.home-v3 .hero-method{font-size:1.08rem}
+
+}
+
+/* MT-006.1: escala documental equilibrada, sin recortar originales. */
+@media screen{
+.home-v3 .project-photo,.home-v3 .project-card-portrait .project-photo{height:clamp(200px,25vw,320px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.home-v3 .project-photo img,.home-v3 .project-card-portrait .project-photo img{width:100%;height:100%;max-height:320px;object-fit:contain;object-position:center}
+.home-v3 .field-note img{width:100%;height:clamp(150px,17vw,230px);max-height:230px;object-fit:contain;object-position:center}
+.home-v3 .project-copy{padding:14px 0}
+@media(max-width:600px){.home-v3 .project-photo,.home-v3 .project-card-portrait .project-photo{height:clamp(180px,65vw,280px)}.home-v3 .field-note img{height:clamp(160px,55vw,230px)}}
+}

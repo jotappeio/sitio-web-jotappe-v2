@@ -1,0 +1,30 @@
+/* MT-007: imágenes documentales, proporciones originales y escala editorial. */
+@media screen {
+.home-v3 .hero-layout {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);gap:clamp(24px,4vw,58px);align-items:center;min-height:0;padding-block:clamp(48px,7vw,92px)}
+.home-v3 .mt007-portrait {margin:0;justify-self:end;width:100%;max-width:390px}
+.home-v3 .mt007-portrait img,.home-v3 .mt007-territory img {display:block;width:100%;height:auto;object-fit:contain;border-radius:2px}
+.home-v3 .mt007-portrait img {box-shadow:0 12px 35px #0004}
+.home-v3 .mt007-territory {margin:24px 0 0;max-width:330px}
+.home-v3 .mt007-territory figcaption {font-size:.88rem;color:#d3ded5;margin-top:8px}
+.home-v3 .project-grid {grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(18px,3vw,34px)}
+.home-v3 .project-photo,.home-v3 .project-card-portrait .project-photo {height:clamp(145px,17vw,225px)}
+.home-v3 .field-notes {grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,25px)}
+.home-v3 .field-note img {height:clamp(110px,12vw,170px)}
+.home-v3 .hero-nature {min-height:0}
+@media(max-width:850px) {
+.home-v3 .hero-layout {grid-template-columns:1fr;gap:24px;padding-block:42px}
+.home-v3 .mt007-portrait {justify-self:start;max-width:320px}
+.home-v3 .project-grid,.home-v3 .field-notes {grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-v3 .project-photo,.home-v3 .project-card-portrait .project-photo {height:clamp(145px,25vw,220px)}
+.home-v3 .field-note img {height:clamp(120px,23vw,190px)}
+}
+@media(max-width:540px) {
+.home-v3 .hero-layout {padding-block:34px 40px}
+.home-v3 .mt007-portrait {max-width:min(280px,82%);justify-self:center}
+.home-v3 .mt007-territory {max-width:250px}
+.home-v3 .project-grid {grid-template-columns:1fr}
+.home-v3 .project-photo,.home-v3 .project-card-portrait .project-photo {height:clamp(165px,54vw,240px)}
+.home-v3 .field-note img {height:clamp(90px,31vw,150px)}
+}
+}
+@media print {.home-v3 .mt007-portrait,.home-v3 .mt007-territory {max-width:240px}}

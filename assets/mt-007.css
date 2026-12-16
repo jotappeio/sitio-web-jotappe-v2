@@ -28,3 +28,6 @@
 }
 }
 @media print {.home-v3 .mt007-portrait,.home-v3 .mt007-territory {max-width:240px}}
+
+/* Adaptación de las fichas heredadas al nuevo tablero compacto. */
+@media screen and (max-width:540px){.home-v3 .field-notes .field-note{display:block;min-width:0}.home-v3 .field-notes .field-note img{width:100%;height:clamp(90px,31vw,150px);min-height:0;object-fit:contain}.home-v3 .field-note figcaption{width:100%;overflow-wrap:anywhere}.home-v3 .project-card{min-width:0}.home-v3 .project-photo{min-width:0}}

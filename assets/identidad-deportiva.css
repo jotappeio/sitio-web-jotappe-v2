@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 /* Directorio deportivo exclusivamente. Resultados y administración quedan fuera. */
 html[data-public-theme="light"] body.timing-space:not(.event-view){--base:#edf0ef;--panel:#fff;--ink:#142c34;--muted:#475c60;--line:#c6d0d0;--accent:#14545b}
 html[data-public-theme="dark"] body.timing-space:not(.event-view){--base:#111d23;--panel:#1b2d34;--ink:#edf5f3;--muted:#b8ccce;--line:#395057;--accent:#a9dcd4}
@@ -76,4 +77,16 @@ body.timing-space:not(.event-view) #content>article small{color:#d6efe4;font-siz
 body.timing-space:not(.event-view) #content>article p{font-size:1rem;line-height:1.6;color:#e4efeb}
 html[data-public-theme] body.timing-space:not(.event-view) #content>article a{font-size:.96rem;font-weight:700;color:#102d35;background:#cbf3e2}
 body.timing-space:not(.event-view) #content>article a:hover{background:#edf9ee;color:#102d35}
+}
+
+/* MT-006 propuesta 3: continuidad territorial */
+@media screen{
+html[data-public-theme] body.timing-space:not(.event-view){font-family:'DM Sans',system-ui,sans-serif;font-size:17px;--ambient-panel:rgba(19,39,43,.88)}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero h1{font-family:inherit;font-weight:650;text-transform:none;letter-spacing:-.025em}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{min-height:clamp(300px,36vw,460px);background-image:linear-gradient(90deg,rgba(8,24,29,.85),rgba(8,24,29,.52) 48%,rgba(8,24,29,.08)),url('/assets/archivo/60660.webp')}
+body.timing-space:not(.event-view) #content>article{border:0;border-bottom:1px solid var(--line);background:transparent;padding:24px 0;gap:12px 30px}
+body.timing-space:not(.event-view) #content>article h2,body.timing-space:not(.event-view) .portal-heading{font-family:inherit;font-weight:650;text-transform:none}
+body.timing-space:not(.event-view) #content>article>.event-card-thumbnail{height:auto;aspect-ratio:auto;object-fit:contain}
+@media(max-width:760px){html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{background-image:linear-gradient(0deg,rgba(8,24,29,.95),rgba(8,24,29,.48) 50%,rgba(8,24,29,.08)),url('/assets/archivo/60660.webp')}}
+
 }

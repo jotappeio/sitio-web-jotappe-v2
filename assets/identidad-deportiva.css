@@ -128,3 +128,11 @@ html[data-public-theme] body.timing-space:not(.event-view) #content>article a:ho
 body.timing-space:not(.event-view) #content>article:not(:has(>.event-card-thumbnail)){grid-template-columns:1fr}
 @media(max-width:600px){body.timing-space:not(.event-view) #content>article{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}body.timing-space:not(.event-view) #content>article>.event-card-thumbnail{grid-column:1;grid-row:auto;width:min(100%,260px);max-height:150px}body.timing-space:not(.event-view) #content>article:has(>.event-card-thumbnail)>:not(.event-card-thumbnail){grid-column:1}}
 }
+
+/* Agrupación cronológica del directorio público. */
+@media screen{
+body.timing-space:not(.event-view) #content>.event-month-heading{font:600 clamp(1.1rem,2vw,1.4rem)/1.3 'DM Sans',system-ui,sans-serif;text-transform:none;letter-spacing:0;color:#e4efeb;margin:26px 0 0;padding:10px 0 8px;border-bottom:1px solid #77918d}
+body.timing-space:not(.event-view) #content>.event-month-heading::first-letter{text-transform:uppercase}
+body.timing-space:not(.event-view) #content>.event-month-heading[hidden]{display:none!important}
+body.timing-space:not(.event-view) #content>.event-month-heading+article{padding-top:18px}
+}

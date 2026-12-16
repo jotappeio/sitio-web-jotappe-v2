@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 /* Directorio deportivo exclusivamente. Resultados y administración quedan fuera. */
 html[data-public-theme="light"] body.timing-space:not(.event-view){--base:#edf0ef;--panel:#fff;--ink:#142c34;--muted:#475c60;--line:#c6d0d0;--accent:#14545b}
 html[data-public-theme="dark"] body.timing-space:not(.event-view){--base:#111d23;--panel:#1b2d34;--ink:#edf5f3;--muted:#b8ccce;--line:#395057;--accent:#a9dcd4}
@@ -76,4 +77,20 @@ body.timing-space:not(.event-view) #content>article small{color:#d6efe4;font-siz
 body.timing-space:not(.event-view) #content>article p{font-size:1rem;line-height:1.6;color:#e4efeb}
 html[data-public-theme] body.timing-space:not(.event-view) #content>article a{font-size:.96rem;font-weight:700;color:#102d35;background:#cbf3e2}
 body.timing-space:not(.event-view) #content>article a:hover{background:#edf9ee;color:#102d35}
+}
+
+/* MT-006 propuesta 2 */
+@media screen{
+html[data-public-theme="light"] body.timing-space:not(.event-view){--base:#f4f5ef;--panel:#fffefa;--ink:#20352f;--muted:#435a50;--line:#bdcdc4;--accent:#28594b;background:var(--base)}
+html[data-public-theme="dark"] body.timing-space:not(.event-view){--base:#172a26;--panel:#203831;--ink:#f1f6ef;--muted:#d0dfd5;--line:#59766a;--accent:#bce6d7;background:var(--base)}
+body.timing-space:not(.event-view)::before{display:none}
+html[data-public-theme] body.timing-space:not(.event-view){font-family:'DM Sans',system-ui,sans-serif;font-size:17px}
+body.timing-space:not(.event-view) main{width:min(1320px,100%);margin:0 auto;background:var(--base);padding-bottom:48px}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero{min-height:clamp(320px,38vw,510px);margin-bottom:24px}
+html[data-public-theme] body.timing-space:not(.event-view) header.sports-hero h1{font-family:inherit;font-weight:650;text-transform:none;letter-spacing:-.025em;line-height:1.12}
+body.timing-space:not(.event-view) .portal-heading,body.timing-space:not(.event-view) #content>article h2{color:var(--ink);font-family:inherit;font-weight:650;text-transform:none}
+body.timing-space:not(.event-view) #content>article{background:transparent;border:0;border-bottom:1px solid var(--line);padding:24px 0;gap:12px 32px}
+body.timing-space:not(.event-view) #content>article small,body.timing-space:not(.event-view) #content>article p{color:var(--muted);font-size:1rem}
+body.timing-space:not(.event-view) #content>article a{justify-self:start;background:transparent!important;color:var(--accent)!important;border-bottom:1px solid var(--accent);padding:10px 0}
+body.timing-space:not(.event-view) #content>article>.event-card-thumbnail{object-fit:contain;height:auto;aspect-ratio:auto}
 }

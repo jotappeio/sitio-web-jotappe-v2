@@ -1,4 +1,4 @@
-// MS-002.2: private viewer assets are stored behind Supabase RLS; no privileged keys.
+// Supabase keeps the administrative viewer private. The demo RPC serves only reviewed files in No listado mode.
 const BASE='https://tzapvtumjtempgczwdyz.supabase.co';
 const KEY='sb_publishable_zW0ZD2IXnB_7CpSvckth-A_3Ey2k1l0';
 const SLUG='navarino-trail-2027', PREFIX='/resultados/'+SLUG;
@@ -24,15 +24,21 @@ module.exports=async(req,res)=>{
  }
  if(req.method!=='GET')return res.status(405).end();
  const token=cookie(req),isAdmin=await admin(token);
- if(!isAdmin){
-   if(file!=='index.html')return res.status(404).end();
-   let e;try{const rows=await rest('jotappe_events_web?slug=eq.'+SLUG+'&select=title,visibility');e=rows.length===1?rows[0]:null;}catch{}
-   res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(e?200:404).send(landing(e));
- }
  const mime=MIME[file]||(/^demo-portraits\/(?:[1-9]|[1-9]\d|1[01]\d|120)\.svg$/.test(file)?'image/svg+xml':null);
  if(!mime)return res.status(404).end();
  try{
-   const rows=await rest('jotappe_tracking_preview_assets?event_slug=eq.'+SLUG+'&path=eq.'+encodeURIComponent(file)+'&select=content,mime',token);
+   let rows;
+   if(isAdmin){
+     rows=await rest('jotappe_tracking_preview_assets?event_slug=eq.'+SLUG+'&path=eq.'+encodeURIComponent(file)+'&select=content,mime',token);
+   }else{
+     rows=await rest('rpc/jotappe_navarino_demo_asset?asset_path='+encodeURIComponent(file));
+     if(rows.length===0&&file==='index.html'){
+       const events=await rest('jotappe_events_web?slug=eq.'+SLUG+'&select=title,visibility');
+       const event=events.length===1&&events[0].visibility==='public'?events[0]:null;
+       res.setHeader('Content-Type','text/html; charset=utf-8');
+       return res.status(event?200:404).send(landing(event));
+     }
+   }
    if(rows.length!==1||rows[0].mime!==mime)return res.status(404).end();
    res.setHeader('Content-Type',mime+'; charset=utf-8');
    return res.status(200).send(rows[0].content);

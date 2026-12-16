@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
 /* Continuidad documental: sin fotografía añadida ni alteración de contenidos. */
 .home-v3 .profile-nav{position:relative}
 .home-v3 .area-symbol,.home-v3 .area-top>span:first-child{display:none}
@@ -94,4 +95,25 @@ body.home-v3{--ink:#f8faf5;--soft:#eef3eb;font-family:system-ui,-apple-system,Bl
  .home-v3 .project-card-portrait .project-photo{aspect-ratio:4/5}
  .home-v3 .profile-nav nav{flex-wrap:wrap}
  }
+}
+
+/* MT-006 propuesta 2 */
+@media screen{
+body.home-v3{background:#e9ece5;color:#24352e;--ink:#24352e;--soft:#46594e;--line:#c6d0c4;font-family:'Source Sans 3',system-ui,sans-serif;font-size:18px}
+.home-v3 main#contenido,.home-v3 .footer{background:#f5f4ee;color:#24352e}
+.home-v3 .hero-nature{background-position:center 48%}
+.home-v3 h1,.home-v3 h2,.home-v3 .project-copy h3{font-family:inherit;font-weight:650;letter-spacing:-.025em}
+.home-v3 main :is(.profile,.experience,.project-section) :is(h2,h3,p,strong,figcaption,span,a),.home-v3 .intro-strip span:first-child,.home-v3 .footer,.home-v3 .footer a,.home-v3 .footer .wordmark{color:#24352e}
+.home-v3 .profile-body .large-copy{color:#24352e;font-family:inherit}
+.home-v3 .project-section{background:#e8ede4}
+.home-v3 .project-photo,.home-v3 .project-card-portrait .project-photo{height:auto;aspect-ratio:auto;overflow:visible}
+.home-v3 .project-photo img,.home-v3 .field-note img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+.home-v3 .field-notes{align-items:start}
+.home-v3 .field-note figcaption{font-size:1rem;line-height:1.5}
+.home-v3 .project-grid{align-items:start}
+.home-v3 .project-copy p,.home-v3 .experience-list p,.home-v3 .education-item p,.home-v3 .field-note span{font-size:1.05rem}
+.home-v3 .experience-list article{border-color:#bdc9be}
+.home-v3 .hero h1,.home-v3 .areas-section h2,.home-v3 .contact-section h2{color:#fff}
+.home-v3 .hero-summary,.home-v3 .hero-method{font-size:1.1rem}
+.home-v3 a:focus-visible{outline-color:#54795e}
 }

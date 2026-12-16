@@ -67,3 +67,31 @@ body.home-v3{--ink:#f8faf5;--soft:#eef3eb;font-family:system-ui,-apple-system,Bl
 
 /* Naturalidad editorial: retirar columnas y espacios reservados a rótulos eliminados. */
 .home-v3 .experience-list article{grid-template-columns:150px minmax(0,1fr);gap:24px}.home-v3 .section-heading h2,.home-v3 .section-side h2{margin-top:0}.home-v3 .area-card{justify-content:center}.home-v3 .timing-reference:has(a[hidden]){display:none}.home-v3 .project-copy p{min-height:0}.home-v3 .hero-copy h1{margin-top:0}@media(max-width:760px){.home-v3 .experience-list article{grid-template-columns:110px minmax(0,1fr);gap:14px}}@media(max-width:540px){.home-v3 .experience-list article{grid-template-columns:1fr;gap:7px}}
+
+
+/* MT-006 — propuesta editorial aislada, pendiente de validación visual. */
+@media screen {
+ body.home-v3::before{display:none}
+ body.home-v3{background:#20362f;color:#f8faf5}
+ .home-v3 main#contenido,.home-v3 .footer{width:min(1440px,100%);margin:0 auto;background:#20362f}
+ .home-v3 .hero-nature{background-position:center 48%}
+ .home-v3 .hero-layout{min-height:clamp(500px,65vh,720px)}
+ .home-v3 .intro-strip{padding-block:20px}
+ .home-v3 .areas-section,.home-v3 .contact-section{background:#182d27}
+ .home-v3 .project-section{background:#293f35}
+ .home-v3 .section{padding-block:clamp(42px,6vw,88px)}
+ .home-v3 .project-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+ .home-v3 .project-photo{height:auto;aspect-ratio:4/3;overflow:hidden}
+ .home-v3 .project-card-portrait .project-photo{aspect-ratio:3/4}
+ .home-v3 .project-photo img{width:100%;height:100%;object-fit:cover}
+ .home-v3 .field-notes{gap:clamp(16px,3vw,32px);margin-top:48px}
+ .home-v3 .field-note img{width:100%;aspect-ratio:4/3;object-fit:cover}
+ .home-v3 .experience-list article{border-color:#60776a}
+ .home-v3 .footer{padding-block:24px}
+ @media(max-width:760px){
+ .home-v3 .hero-layout{min-height:0;padding-block:60px 72px}
+ .home-v3 .project-grid{grid-template-columns:minmax(0,1fr)}
+ .home-v3 .project-card-portrait .project-photo{aspect-ratio:4/5}
+ .home-v3 .profile-nav nav{flex-wrap:wrap}
+ }
+}

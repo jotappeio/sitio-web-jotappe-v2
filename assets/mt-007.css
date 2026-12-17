@@ -81,3 +81,30 @@
 }
 @media(max-width:360px){.home-v3 .profile-body{grid-template-columns:1fr}.home-v3 .mt007-territory{grid-column:1;grid-row:auto;margin-top:6px;justify-self:end}}
 }
+
+/* MT-007.4: selección visual; Vodudahue como registro contextual significativo. */
+@media screen {
+.home-v3 .profile-body{display:block;max-width:575px}
+.home-v3 .mt007-portrait img{filter:saturate(.92) brightness(.96);opacity:1;mask-image:linear-gradient(to right,transparent 0%,#000 20%,#000 95%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+.home-v3 .mt007-vodudahue{align-items:start}
+.home-v3 .mt007-vod-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,216px);align-items:center;gap:clamp(20px,3vw,42px);min-width:0}
+.home-v3 .mt007-vod-copy{min-width:0}
+.home-v3 .mt007-vod-photo{margin:0;justify-self:end;width:100%;max-width:216px;display:flex;justify-content:center}
+.home-v3 .mt007-vod-photo img{display:block;width:auto;max-width:100%;height:auto;max-height:258px;object-fit:contain;object-position:center;filter:saturate(.93);mask-image:linear-gradient(to right,transparent 0%,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
+.home-v3 .project-card{grid-template-columns:minmax(0,1fr) minmax(160px,220px)}
+.home-v3 .project-photo{height:145px}
+.home-v3 .project-photo img{max-height:145px;filter:saturate(.9) brightness(.97);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+.home-v3 .mt007-text-project{grid-template-columns:1fr}
+.home-v3 .mt007-education-detail{margin-top:10px;font-size:.88rem}
+@media(max-width:760px){.home-v3 .mt007-vod-body{grid-template-columns:minmax(0,1fr) minmax(115px,155px);gap:16px}.home-v3 .mt007-vod-photo img{max-height:190px}}
+@media(max-width:600px){
+.home-v3 .profile-body{display:block}
+.home-v3 .mt007-vod-body{display:block}
+.home-v3 .mt007-vod-photo{width:168px;margin:14px 0 0;justify-self:start}
+.home-v3 .mt007-vod-photo img{max-height:205px}
+.home-v3 .project-card{grid-template-columns:minmax(0,1fr) 118px}
+.home-v3 .project-photo{height:88px}
+.home-v3 .project-photo img{max-height:88px}
+.home-v3 .mt007-text-project{grid-template-columns:1fr}
+}
+}

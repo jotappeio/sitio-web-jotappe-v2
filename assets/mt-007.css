@@ -39,3 +39,45 @@
 }
 }
 @media print {.home-v3 .mt007-portrait,.home-v3 .mt007-territory{max-width:160px}.home-v3 .mt007-context img{max-width:90px}}
+
+/* MT-007.3: integración ambiental; las imágenes comparten el plano del contenido. */
+@media screen {
+.home-v3 .hero-nature{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(100deg,rgba(15,31,27,.98) 0%,rgba(17,34,29,.9) 45%,rgba(21,40,32,.36) 100%)}
+.home-v3 .hero-layout{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;isolation:isolate;min-height:410px;padding-block:clamp(55px,7vw,90px)}
+.home-v3 .hero-copy{position:relative;z-index:2;width:58%;max-width:660px}
+.home-v3 .mt007-portrait{position:absolute;z-index:1;inset:0 -12px 0 auto;max-width:none;width:47%;margin:0;pointer-events:none;display:flex;align-items:center;justify-content:flex-end;overflow:visible}
+.home-v3 .mt007-portrait img{width:100%;height:auto;max-height:100%;object-fit:contain;outline:0;box-shadow:none;border-radius:0;filter:saturate(.82) brightness(.87);opacity:.95;mask-image:linear-gradient(to right,transparent 0%,#000 28%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 87%,transparent 100%);mask-composite:intersect}
+.home-v3 .profile{padding-block:clamp(44px,5vw,76px);align-items:center;gap:clamp(24px,5vw,66px)}
+.home-v3 .profile-body{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:0 22px;padding-top:0;max-width:none;align-items:start}
+.home-v3 .profile-body p{grid-column:1}
+.home-v3 .mt007-territory{grid-column:2;grid-row:1 / span 2;align-self:center;width:112px;margin:0;max-width:100%}
+.home-v3 .mt007-territory img{filter:saturate(.77) brightness(.92);border-radius:0;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.home-v3 .mt007-territory figcaption{font-size:.7rem;line-height:1.35;color:#c4d7c6}
+.home-v3 .project-grid{grid-template-columns:1fr;column-gap:0}
+.home-v3 .project-card,.home-v3 .project-card-portrait{grid-template-columns:minmax(0,1fr) minmax(96px,168px);align-items:center;gap:clamp(16px,3vw,32px);padding:18px 0;border-top:1px solid rgba(211,222,213,.17)}
+.home-v3 .project-photo,.home-v3 .project-card-portrait .project-photo{height:104px;justify-content:flex-end;overflow:visible}
+.home-v3 .project-photo img,.home-v3 .project-card-portrait .project-photo img{width:auto;max-width:100%;height:auto;max-height:104px;object-fit:contain;filter:saturate(.76) brightness(.93);mask-image:linear-gradient(to right,transparent,#000 7%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.home-v3 .mt007-context{border:0}
+.home-v3 .mt007-context img{filter:saturate(.76) brightness(.93);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+@media(max-width:850px){
+.home-v3 .hero-layout{min-height:340px;padding-block:45px}
+.home-v3 .hero-copy{width:64%}
+.home-v3 .mt007-portrait{width:41%;right:-6px}
+.home-v3 .profile-body{grid-template-columns:minmax(0,1fr) 95px;gap:0 14px}
+.home-v3 .mt007-territory{width:95px}
+}
+@media(max-width:600px){
+.home-v3 .hero-nature{background:linear-gradient(155deg,rgba(15,31,27,.98) 0%,rgba(17,34,29,.88) 62%,rgba(21,40,32,.58) 100%)}
+.home-v3 .hero-layout{display:grid;grid-template-columns:1fr;gap:2px;min-height:0;padding-block:32px 12px}
+.home-v3 .hero-copy{width:100%}
+.home-v3 .mt007-portrait{position:relative;inset:auto;width:100%;max-width:210px;justify-self:end;margin:10px 0 0;align-self:end}
+.home-v3 .mt007-portrait img{max-height:none}
+.home-v3 .profile .section-side{display:block}
+.home-v3 .profile-body{grid-template-columns:minmax(0,1fr) 90px;gap:0 12px}
+.home-v3 .mt007-territory{width:90px;flex:none}
+.home-v3 .project-card,.home-v3 .project-card-portrait{grid-template-columns:minmax(0,1fr) 100px;gap:13px}
+.home-v3 .project-photo,.home-v3 .project-card-portrait .project-photo{height:76px}
+.home-v3 .project-photo img,.home-v3 .project-card-portrait .project-photo img{max-height:76px}
+}
+@media(max-width:360px){.home-v3 .profile-body{grid-template-columns:1fr}.home-v3 .mt007-territory{grid-column:1;grid-row:auto;margin-top:6px;justify-self:end}}
+}

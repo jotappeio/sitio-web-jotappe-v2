@@ -118,7 +118,7 @@ function renderAlbums(){
  const div=id('albums09');div.replaceChildren();
  for(const a of read('albums09')){
  const d=document.createElement('div');d.className='row';div.append(d);
- const anchor=document.createElement('a');anchor.href=link(a.token);anchor.target='_blank';anchor.rel='noopener noreferrer';anchor.textContent=a.title+' · '+a.count+' fotos';d.append(anchor);
+ const anchor=document.createElement('a');anchor.href=link(a.token);anchor.target='_blank';anchor.rel='noopener noreferrer';anchor.textContent=a.title+' · '+a.count+' fotos'+(a.expiresAt?' · '+(Date.parse(a.expiresAt)<=Date.now()?'Caducado':'Vence '+new Date(a.expiresAt).toLocaleString('es-CL')):' · Sin caducidad');d.append(anchor);
  button(d,'Copiar enlace',async()=>{try{await navigator.clipboard.writeText(anchor.href);message('Enlace copiado')}catch{prompt('Copia este enlace',anchor.href)}});
  if(navigator.share)button(d,'Compartir',()=>navigator.share({url:anchor.href,title:a.title}).catch(()=>{}));
  button(d,'Revocar',()=>task(async()=>{
@@ -136,13 +136,17 @@ async function publish(){
  const photos=list(),title=id('name09').value.trim(),s={...exportSettings07(),type:'image/jpeg',ext:'jpg'};
  if(!title||photos.length>100)throw Error('Escribe un título y elige entre 1 y 100 fotos.');
  if(!confirm('Subir '+photos.length+' JPEG editados a JOTAPPE. Quien reciba el enlace podrá verlos, descargarlos y reenviar el enlace. ¿Crear entrega?'))return;
+ const days=prompt('Vigencia del enlace en días (1 a 365). Escribe 0 para mantenerlo hasta revocación.','7');
+ if(days===null)return;
+ if(!/^\d{1,3}$/.test(days)||Number(days)>365)throw Error('Vigencia inválida.');
+ const expiresAt=Number(days)?new Date(Date.now()+Number(days)*86400000).toISOString():undefined;
  const token=random(),dir='entregas/'+token+'/',paths=[];
  try{
  for(const [i,m] of photos.entries()){
  message('Subiendo foto '+(i+1)+' de '+photos.length);
  const path=dir+i+'.jpg';await upload(path,await encode07(m,s));paths.push(path)}
- const a={title,count:photos.length,token};
- await upload(dir+'album.json',new Blob([JSON.stringify({title,count:a.count})],{type:'application/json'}));paths.push(dir+'album.json');
+ const a={title,count:photos.length,token,expiresAt};
+ await upload(dir+'album.json',new Blob([JSON.stringify({title,count:a.count,expiresAt})],{type:'application/json'}));paths.push(dir+'album.json');
  write('albums09',[a,...read('albums09')])
  }catch(e){if(paths.length)await remove(paths).catch(()=>{});throw e}
  renderAlbums();message('Entrega creada. Abre la galería para revisarla antes de compartir.');await sync()

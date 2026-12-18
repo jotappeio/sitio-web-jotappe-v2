@@ -266,3 +266,35 @@ function pick06(){let list=media.filter(m=>m.type==='image'&&meta06(m).rating>0)
 function cover06(){let list=media.filter(m=>m.type==='image'&&meta06(m).bib.length).sort((a,b)=>score06(b)-score06(a)),seen=new Set();chosen=new Set();for(let m of list){let a=meta06(m).bib;if(a.some(b=>!seen.has(b))){chosen.add(m.id);a.forEach(b=>seen.add(b))}}renderLibrary();toast(seen.size+' dorsales cubiertos; verifica calidad antes de exportar')}
 function backup06(){saveProd06();download(new Blob([JSON.stringify(prod06,null,2)],{type:'application/json'}),'proyecto-fotografico.json')}
 const show06=show;show=function(id){show06(id);if(id==='production06')renderProd06();if(id==='applied06')plan06()};
+
+/* RAW companion workflow: embedded JPEG only, never sensor development. */
+const rawExt07=/\.(cr2|cr3|arw|nef|nrw|dng|raf|rw2|orf)$/i;
+const pairKey07=f=>(f.webkitRelativePath||f.name).replace(/\.[^.]+$/,'').toLowerCase();
+let rawFiles07=new Map(),importBusy07=false;
+async function previewRaw07(f){
+ if(!/\.cr2$/i.test(f.name))throw Error('RAW sin decodificador: '+f.name);
+ let b=new Uint8Array(await f.arrayBuffer()),v=new DataView(b.buffer),little=b[0]===73&&b[1]===73;
+ if(!little&&!(b[0]===77&&b[1]===77))throw Error('Cabecera CR2 inválida');
+ if(v.getUint16(2,little)!==42||b[8]!==67||b[9]!==82)throw Error('No es CR2 válido');
+ let candidates=[],seen=new Set(),queue=[v.getUint32(4,little)];
+ while(queue.length&&seen.size<64){let o=queue.shift();if(!o||seen.has(o)||o+2>b.length)continue;seen.add(o);let n=v.getUint16(o,little);if(n>2048||o+2+n*12+4>b.length)continue;let start=0,len=0,strip=0,bytes=0,compression=0;
+ for(let i=0;i<n;i++){let p=o+2+i*12,tag=v.getUint16(p,little),type=v.getUint16(p+2,little),count=v.getUint32(p+4,little),val=type===3&&count===1?v.getUint16(p+8,little):v.getUint32(p+8,little);if(count===1){if(tag===513)start=val;if(tag===514)len=val;if(tag===273)strip=val;if(tag===279)bytes=val;if(tag===259)compression=val;if(tag===330||tag===34665)queue.push(val)}}
+ if(start&&len)candidates.push([start,len]);if(compression===6||compression===7)candidates.push([strip,bytes]);queue.push(v.getUint32(o+2+n*12,little))}
+ for(let [o,n] of candidates.sort((a,b)=>b[1]-a[1])){if(n<10000||o<0||o+n>b.length||b[o]!==255||b[o+1]!==216)continue;let blob=new Blob([b.subarray(o,o+n)],{type:'image/jpeg'}),url=URL.createObjectURL(blob);try{let im=new Image();await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=url});return new File([blob],f.name+'.preview.jpg',{type:'image/jpeg',lastModified:f.lastModified})}catch{}finally{URL.revokeObjectURL(url)}}
+ throw Error('No se encontró JPEG compatible en '+f.name)
+}
+const add07=addFiles;
+addFiles=async function(files){if(importBusy07)return toast('Espera a que termine la importación');importBusy07=true;let all=Array.from(files),regular=all.filter(f=>!rawExt07.test(f.name)),raw=all.filter(f=>rawExt07.test(f.name)),failed=[];try{
+ for(let f of raw)rawFiles07.set(pairKey07(f),f);
+ add07(regular);
+ for(let f of raw){let k=pairKey07(f),m=media.find(x=>x.type==='image'&&pairKey07(x.file)===k&&/\.jpe?g$/i.test(x.file.name));if(m){m.rawOriginal=f;m.diagnosis+=' · RAW + JPEG';continue}try{let p=await previewRaw07(f);add07([p]);let item=media.find(x=>x.file===p);if(item){item.rawOriginal=f;item.rawPreview=true;item.diagnosis='CR2 · JPEG incrustado; no revelado RAW'}}catch(e){failed.push(e.message)}}
+ for(let m of media){let f=rawFiles07.get(pairKey07(m.file));if(f&&!m.rawOriginal&&/\.jpe?g$/i.test(m.file.name)){m.rawOriginal=f;m.diagnosis+=' · RAW + JPEG'}}
+ renderLibrary();if(active&&$('editor').classList.contains('active'))renderEditor();$('formatStatus07').textContent=failed.length?failed.join(' | '):raw.length+' RAW vinculados o previsualizados. Originales intactos.';
+ }finally{importBusy07=false}};
+const draw07=drawEditor;drawEditor=function(){let r=draw07();$('rawNotice07').textContent=active?.rawPreview?'Editando JPEG incrustado del CR2; resolución y rango tonal limitados.':active?.rawOriginal?'RAW original asociado; edición sobre JPEG compañero.':'Edición sobre imagen decodificada por el navegador.';return r};
+const clear07=clearLibrary;clearLibrary=function(){clear07();if(!media.length)rawFiles07.clear()};
+function exportSettings07(){let type=$('exportType07').value;return {type,ext:type==='image/png'?'png':type==='image/webp'?'webp':'jpg',quality:+$('exportQuality07').value/100,max:+$('exportSize07').value||Infinity}}
+async function encode07(m,s){let c=document.createElement('canvas');await drawPhoto(m,c,s.max,false);let b=await new Promise(r=>c.toBlob(r,s.type,s.quality));if(!b||b.type!==s.type)throw Error('Formato de exportación no disponible en este navegador');return b}
+exportOne=async function(){if(!active)return toast('Selecciona una foto');let s=exportSettings07();try{download(await encode07(active,s),baseName(active)+'-editada.'+s.ext);toast('Imagen preparada')}catch(e){toast(e.message)}};
+let exporting07=false;
+exportBatch=async function(){if(exporting07)return;let list=media.filter(m=>m.type==='image'&&chosen.has(m.id));if(!list.length)return toast('Selecciona imágenes');if(list.length>100&&!confirm('Exportar más de 100 imágenes puede consumir bastante memoria. ¿Continuar?'))return;exporting07=true;let s=exportSettings07(),parts=[];try{for(let m of list){try{parts.push({name:String(parts.length+1).padStart(3,'0')+'-'+baseName(m)+'-editada.'+s.ext,data:new Uint8Array(await(await encode07(m,s)).arrayBuffer())})}catch{}toast('Preparando '+parts.length+' de '+list.length)}if(parts.length)download(zipStore(parts),'fotografias-editadas.zip');toast(parts.length+' de '+list.length+' fotografías exportadas')}finally{exporting07=false}};

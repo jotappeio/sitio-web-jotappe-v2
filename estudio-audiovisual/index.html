@@ -106,6 +106,23 @@ nav button{flex:none;padding:8px 10px;min-height:44px}
 #delivery09 input{max-width:100%;width:320px}
 #albums09 a{overflow-wrap:anywhere}
 body:has(#account09[open]){background:var(--bg)}
+</style><style>
+body.albumDelivery09{background:#151b1a;color:#f6f5ef;isolation:isolate}
+body.albumDelivery09::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(15,22,21,.68),rgba(15,22,21,.94)),var(--album-bg) center/cover no-repeat;z-index:-1;pointer-events:none}
+#gate09.gallery09{width:min(100%,1250px);box-sizing:border-box;margin:0 auto;padding:clamp(16px,4vw,48px)}
+.gallery09 .brand{font-size:12px;letter-spacing:.12em}
+.gallery09 #title09{text-align:center;font:400 clamp(32px,6vw,68px)/1.1 Georgia,serif;margin:clamp(30px,7vw,80px) 0 12px}
+.gallery09 #msg09{text-align:center;color:#d3dcd6;margin-bottom:24px}
+.cover09{display:block;width:100%;max-height:68vh;object-fit:contain;background:#1118;box-shadow:0 12px 40px #0005;margin:0 auto 24px}
+.galleryTools09{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:20px 0}
+.galleryTools09 span{flex:1 1 180px}
+.galleryTools09 button{min-height:44px}
+.gallery09 #grid09{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.gallery09 #grid09 img{height:clamp(180px,28vw,350px);background:#101212}
+.photoTools09{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
+#gate09 .photoTools09 input{width:20px;height:20px;margin:0;padding:0;accent-color:#b8d4c6}
+.photoTools09 a{color:#d8e7df;font-size:13px}
+@media(max-width:600px){.gallery09 #grid09{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery09 #grid09 img{height:160px}.galleryTools09 button{flex:1 1 auto}}
 </style></head><body><div id="gate09"><div class="brand"><b>jotappe.</b> Fotografía</div><h1 id="title09">Estudio audiovisual</h1><p id="msg09" role="status">Acceso personal · Escuela y edición</p><form id="login09"><label>Correo de JOTAPPE<input type="email" autocomplete="username" id="email09" required></label><label>Contraseña<input id="pass09" type="password" autocomplete="current-password" required></label><button class="primary">Iniciar sesión</button><p class="small">Al ingresar se sincronizan los ajustes, las selecciones, la planificación y los datos de producción con tu cuenta. Las fotos se suben solo cuando tú lo decides. Usa un dispositivo personal, los ajustes locales permanecen al cerrar sesión.</p></form><div id="grid09"></div><dialog id="zoom09" onclick="this.close()"><img id="large09" alt="Foto ampliada"></dialog></div><template id="workspace09">
 <header><div class="brand"><b>jotappe.</b> Estudio audiovisual</div><nav><button data-view="school" class="on">Escuela</button><button data-view="equipment">Equipos</button><button data-view="library">Biblioteca</button><button data-view="editor">Revelado</button><button data-view="video">Video</button><button data-view="field">Preparación</button><button data-view="applied06">Aula aplicada</button><button data-view="production06">Producción</button></nav><button class="local" onclick="document.getElementById('account09').open=true;window.scrollTo(0,0)">Mi sesión</button></header><details id="account09"><summary>Mi sesión · <span id="status09" role="status">Conectando</span></summary><p>Ajustes, selección, escuela y producción se guardan en tu cuenta. Antes de cambiar de equipo, guarda y espera la confirmación. En el segundo equipo inicia sesión de nuevo o recarga. Abre los mismos archivos o recupera los respaldados en Revelado.</p><div class="row"><button id="save09">Guardar ahora</button><button id="exit09">Cerrar sesión</button></div></details>
 <main>

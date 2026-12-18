@@ -13,10 +13,16 @@ if(token){
  const {title,count}=await(await request()).json();id('title09').textContent=title;
  note(count+' fotografías · Toca una foto para ampliarla');
  const grid=id('grid09');
+ const cover=document.createElement('img');cover.className='cover09';cover.alt='Portada del álbum';grid.before(cover);
+ const toolbar=document.createElement('div');toolbar.className='galleryTools09';cover.after(toolbar);
+ const label=document.createElement('span');label.textContent='Fotografías del álbum';toolbar.append(label);
+ const selected=new Set();const links=[];
+ button(toolbar,'Seleccionar todas',()=>{for(const input of grid.querySelectorAll('input[type=checkbox]')){input.checked=true;selected.add(Number(input.dataset.index))}});
+ button(toolbar,'Descargar selección',()=>{if(!selected.size)return note('Selecciona las fotografías que deseas descargar.');for(const i of selected)links[i]?.click();note('Descargas solicitadas. El navegador puede pedir autorización para varios archivos.')});
  for(let i=0;i<count;i++){
  const cell=document.createElement('figure'),im=new Image(),a=document.createElement('a');
- grid.append(cell);cell.append(im,a);im.alt='Fotografía '+(i+1);
- try{const url=URL.createObjectURL(await(await request(i)).blob());im.src=url;
+ grid.append(cell);const controls=document.createElement('div');controls.className='photoTools09';cell.append(im,controls);const check=document.createElement('input');check.type='checkbox';check.dataset.index=i;check.setAttribute('aria-label','Seleccionar fotografía '+(i+1));check.onchange=()=>check.checked?selected.add(i):selected.delete(i);controls.append(check,a);im.alt='Fotografía '+(i+1);
+ try{const url=URL.createObjectURL(await(await request(i)).blob());im.src=url;links[i]=a;if(i===0){cover.src=url;document.body.style.setProperty('--album-bg','url("'+url+'")');document.body.classList.add('albumDelivery09')}
  im.onclick=()=>{id('large09').src=url;id('zoom09').showModal()};
  a.href=url;a.download='JP-'+String(i+1).padStart(3,'0')+'.jpg';a.textContent='Descargar '+(i+1)}
  catch{cell.textContent='Foto no disponible'}

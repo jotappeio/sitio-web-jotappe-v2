@@ -185,7 +185,7 @@ async function restore(){
  message('Recuperando '+(i+1)+' de '+items.length);
  const blob=await(await api('/storage/v1/object/authenticated/jp-studio/'+a.path)).blob();
  const f=new File([blob],a.name,{type:a.type,lastModified:a.time});if(a.rel)Object.defineProperty(f,'webkitRelativePath',{value:a.rel});files.push(f)}
- await addFiles(files);message('Imágenes recuperadas en Biblioteca')
+ await addFiles(files);message('Imágenes recuperadas en Mis fotos')
 }
 addEventListener('pageshow',e=>{if(e.persisted&&ready&&!sessionStorage.getItem('jpSession09'))location.reload()});
 if(session)enter()

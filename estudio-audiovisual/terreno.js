@@ -1,7 +1,19 @@
 (()=>{
 'use strict';
 const dlg=document.createElement('dialog');
-dlg.id='campoJP';dlg.setAttribute('aria-label','Diagnóstico en terreno');
+$('jpAction').onchange=ev=>{
+ const key=ev.target.value;ev.target.value='';
+ if(!key)return;
+ if(key==='check'){open(false);return}
+ if(key==='school'){show('school');document.querySelector('[data-basics]').click();return}
+ const section={noise:'#jpNoise',style:'.batch06',share:'#delivery09'}[key];
+ if(!section){show(key);return}
+ if(!photos07().length){show('library');toast('Primero abre tus fotos y vuelve a elegir esta opción.');return}
+ if(key!=='noise'&&!selected07().length){show('library');$('libFilter').value='all';renderLibrary();toast('Marca las fotos que quieres usar y vuelve a elegir esta opción.');return}
+ show('editor');const target=document.querySelector(section);target.open=true;
+ requestAnimationFrame(()=>window.scrollTo(0,window.scrollY+target.getBoundingClientRect().top-document.querySelector('header').offsetHeight-12))
+};
+dlg.id='campoJP';dlg.setAttribute('aria-label','Aprender a revisar una foto');
 dlg.innerHTML=`<style>
 #campoJP{width:min(830px,97vw);max-width:97vw;max-height:95dvh;padding:0 16px 16px;background:#17201f;color:#fafaf5;border:0;overscroll-behavior:contain}
 #campoJP::backdrop{background:#091515e8}body:has(#campoJP[open]){overflow:hidden}
@@ -21,7 +33,7 @@ dlg.innerHTML=`<style>
 #campoJP .metric b{text-align:right}
 @media(max-width:580px){#campoJP .split{grid-template-columns:1fr}#jpMini{width:auto;max-height:190px}#campoJP{padding-inline:10px}}
 </style><div class="row between top"><strong>jotappe. · En terreno</strong><button id="jpExit">Cerrar</button></div>
-<div class="row" style="margin-top:10px"><button id="jpCheck">Analizar fotos</button><button id="jpStudy">Aprender a revisar</button></div>
+<div class="row" style="margin-top:10px"><button id="jpCheck">Analizar fotos</button><button id="jpStudy">Cómo revisar en terreno</button></div>
 <section id="jpClass"><h2>¿Puedo confiar en la pantalla de mi cámara?</h2>
 <p>En una pantalla pequeña, muchos píxeles se combinan en uno. La foto parece limpia aunque el rostro tenga grano o las letras del dorsal estén movidas.</p>
 <label>Elige un problema para comparar <select id="jpCase"><option>Ruido en las sombras</option><option>Movimiento</option><option>Foco equivocado</option><option>Demasiada luz</option><option>Muy poca luz</option></select></label>
@@ -35,17 +47,17 @@ dlg.innerHTML=`<style>
 <p>Las sombras muy oscuras pueden revelar ruido al aclararlas. Un blanco uniforme sin detalle en el JPEG podría conservar información en el RAW. Solo el original permite comprobarlo.</p>
 <button id="jpTry" class="primary">Probar con mis fotos</button></section>
 <section id="jpReal"><h2>Diagnóstico del archivo</h2>
-<div class="row"><button class="primary" id="jpOpen">Elegir fotos</button><input type="file" id="jpFiles" accept="image/jpeg,image/png,image/webp" multiple hidden><button id="jpLib">Usar Biblioteca</button></div>
-<p class="small">JPEG, PNG o WebP · Análisis local sin subir archivos. Para CR2 usa Biblioteca y revisa la vista JPEG disponible.</p>
+<div class="row"><button class="primary" id="jpOpen">Elegir fotos</button><input type="file" id="jpFiles" accept="image/jpeg,image/png,image/webp" multiple hidden><button id="jpLib">Usar fotos marcadas o todas si no hay marcas</button></div>
+<p class="small">JPEG, PNG o WebP · Análisis local sin subir archivos. Para CR2 usa Mis fotos y revisa la vista JPEG disponible.</p>
 <div class="row"><select id="jpPick" aria-label="Foto a revisar"></select><button id="jpNextPic">Siguiente</button></div>
 <p role="status" id="jpWorking"></p>
 <div id="jpReport" hidden><div class="readout" id="jpInfo"></div>
-<div class="split"><div><h3>Vista general</h3><canvas id="jpMini"></canvas><p class="small">Toca el rostro, el dorsal o el cielo.</p></div><div><h3>Detalle 1:1</h3><canvas id="jpDetail"></canvas><p class="small">Arrastra para recorrer los píxeles.</p></div></div>
+<div class="split"><div><h3>Vista general</h3><canvas id="jpMini"></canvas><p class="small">Toca el rostro, el dorsal o el cielo.</p></div><div><h3>Detalle al 100 %</h3><canvas id="jpDetail"></canvas><p class="small">Arrastra para recorrer los píxeles.</p></div></div>
 <p id="jpArea"></p><h3>Distribución de luz</h3><canvas id="jpHist" width="420" height="85"></canvas>
 <div id="jpValues"></div><p id="jpAdvice"></p>
 <p class="small">Estimación orientativa sobre la imagen decodificada antes de editar. Texturas, compresión y enfoque digital pueden alterar el resultado. Los porcentajes describen esta copia y no miden la recuperación del RAW.</p>
 <h3>¿Qué ves al ampliar?</h3><div class="row" id="jpSymptoms"></div><p id="jpTip" role="status"></p>
-<button id="jpEdit" class="primary">Abrir en Revelado</button></div></section>`;
+<button id="jpEdit" class="primary">Editar esta foto</button></div></section>`;
 document.body.append(dlg);
 const $j=s=>dlg.querySelector('#jp'+s);
 const btn=(p,title,fn)=>{const b=document.createElement('button');b.textContent=title;b.onclick=fn;p.append(b);return b};
@@ -93,9 +105,9 @@ function mode(study){
 }
 function open(study,editor=false){dlg.showModal();if(editor&&active)library(active);mode(study)}
 $j('Exit').onclick=()=>dlg.close();$j('Study').onclick=()=>mode(true);$j('Try').onclick=$j('Check').onclick=()=>mode(false);
-btn(document.querySelector('.jpLearn'),'Diagnóstico en terreno',()=>open(true));
-btn(document.querySelector('#library .panel .row'),'Diagnosticar fotos',()=>open(false));
-btn(document.querySelector('#editor .bar'),'Diagnóstico',()=>open(false,true));
+btn(document.querySelector('.jpLearn'),'Aprender a revisar una foto',()=>open(true));
+btn(document.querySelector('#library .panel .row'),'Revisar ruido y luz',()=>open(false));
+btn(document.querySelector('#editor .bar'),'Revisar ruido y luz',()=>open(false,true));
 // Bounded read of the TIFF directory inside JPEG APP1 or WebP EXIF.
 async function exif(file){
  try{
@@ -162,7 +174,7 @@ function release(){seq++;pic?.close();pic=null;$j('Report').hidden=true}
 dlg.onclose=()=>{release();entries=[];$j('Pick').replaceChildren()};
 async function inspect(){
  release();const token=seq,m=entries[$j('Pick').selectedIndex],msg=$j('Working');
- if(!m){msg.textContent='Elige fotos o abre la selección de Biblioteca.';return}
+ if(!m){msg.textContent='Elige fotos o abre la selección de Mis fotos.';return}
  msg.textContent='Analizando…';
  try{
  const tags=await exif(m.file),im=await createImageBitmap(m.file);
@@ -188,10 +200,10 @@ async function inspect(){
  const mid=[shadows,tones,sky].filter(Boolean).sort((a,b)=>b.sigma-a.sigma)[0],sigma=mid?.sigma;
  const time=tags[33434],iso=tags[34855],ap=tags[33437],mm=tags[37386];
  const meta=[tags.model,iso&&'ISO '+iso,time&&(time<.5?'1/'+Math.round(1/time):time)+' s',ap&&'f/'+ap,mm&&mm+' mm'].filter(Boolean);
- $j('Info').textContent=m.file.name+' · '+w+' × '+h+(m.rawPreview?' · JPEG incrustado':'')+' · '+(meta.length?meta.join(' · '):'Sin datos EXIF de captura disponibles');
+ $j('Info').textContent=m.file.name+' · '+w+' × '+h+(m.rawPreview?' · JPEG incrustado':'')+' · '+(meta.length?meta.join(' · '):'El archivo no incluye datos de la cámara');
  $j('Values').replaceChildren();
  const row=(name,value)=>{const d=document.createElement('div'),b=document.createElement('b');d.className='metric';b.textContent=value;d.append(name,b);$j('Values').append(d)};
- row('Sombras casi negras',dark.toFixed(1)+' %');row('Luces casi blancas',light.toFixed(1)+' %');
+ row('Zonas casi negras',dark.toFixed(1)+' %');row('Zonas casi blancas',light.toFixed(1)+' %');
  for(const [label,p] of [['sombras',shadows],['medios tonos',tones],['luces',sky]])row('Grano · '+label,!p?'Pocas muestras':(p.sigma>=9?'Alto':p.sigma>=4?'Moderado':'Bajo')+' · '+p.sigma.toFixed(1)+'/255');
  row('Exposición',dark>2&&light>1?'Revisar ambos extremos':dark>2?'Revisar sombras':light>1?'Revisar luces':'Sin acumulación extrema');row('Enfoque y movimiento','Revisión visual 1:1');
  const advice=[];

@@ -1,5 +1,5 @@
 // Collections store file identifiers only. Originals must be reopened after reload.
-const labels07={manual:'Manual',press:'Editorial',race:'Dorsales'};
+const labels07={manual:'Mi selección',press:'Destacadas',race:'Por dorsal'};
 const state07=getStore('collections07',{mode:'manual',manual:[],press:[],race:[]});
 let scoped07=false;
 const photos07=()=>media.filter(m=>m.type==='image');
@@ -37,15 +37,15 @@ person06=function(bib){
 pick06=function(){
  const group=photos07().filter(m=>meta06(m).rating>0).sort((a,b)=>score06(b)-score06(a)).slice(0,10);
  switch07('press',group);
- toast(group.length?group.length+' de 10 editoriales · revisa antes de exportar':'Asigna valor editorial de 1 a 5')
+ toast(group.length?group.length+' destacadas · revisa antes de compartir':'Primero pon una nota de 1 a 5 a tus fotos')
 };
 const coverageField07=cover06;
 cover06=function(){coverageField07();switch07('race',selected07())};
 function counts07(){
  const n=selected07().length;
- document.querySelectorAll('.count07').forEach(e=>e.textContent=labels07[state07.mode]+' · '+n+' de '+photos07().length+' fotos cargadas');
+ document.querySelectorAll('.count07').forEach(e=>e.textContent=labels07[state07.mode]+' · '+n+' de '+photos07().length+' fotos marcadas');
  document.querySelectorAll('[data-mode07]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.mode07===state07.mode));
- document.querySelectorAll('[onclick="exportBatch()"]').forEach(e=>{e.disabled=!n;e.textContent='ZIP · '+n+' fotos'})
+ document.querySelectorAll('[onclick="exportBatch()"]').forEach(e=>{e.disabled=!n;e.textContent=n?'Descargar '+n+(n===1?' foto':' fotos')+' (ZIP)':'Sin fotos marcadas'})
 }
 const gridField07=renderLibrary;
 renderLibrary=function(){gridField07();counts07()};
@@ -59,7 +59,7 @@ renderProd06=function(){
  const filter=$('filter07').value;
  el.hidden=filter==='chosen'&&!yes||filter==='bib'&&!!a.bib.length||filter==='rating'&&!!a.rating;
  const button=document.createElement('button');
- button.textContent=yes?'✓ Quitar del lote':'Añadir al lote';
+ button.textContent=yes?'✓ Quitar de la selección':'Seleccionar foto';
  button.onclick=()=>{toggleSelect(m.id,!yes);renderProd06()};
  el.append(button)
  });
@@ -75,7 +75,7 @@ renderEditor=function(){
  if(active&&!chosen.has(active.id))scoped07=false;
  editorField07();counts07();
  Array.from($('strip').children).forEach((el,i)=>el.hidden=scoped07&&!chosen.has(list[i]?.id));
- $('scope07').textContent=scoped07?'Ver todas':'Solo selección';
+ $('scope07').textContent=scoped07?'Ver todas':'Ver solo las marcadas';
  $('step07').textContent=active?(scoped07?selected07():list).indexOf(active)+1+' / '+(scoped07?selected07():list).length:'';
 };
 function step07(delta){
@@ -86,6 +86,6 @@ const zipField07=exportBatch;
 exportBatch=async function(){
  const n=selected07().length;
  if(!n||exporting07||importBusy07||busy05||rankBusy06)return toast('Comprueba la selección y espera a que finalicen los procesos');
- if(confirm(labels07[state07.mode]+' · ¿Exportar '+n+' fotos en ZIP?'))await zipField07()
+ if(confirm(labels07[state07.mode]+' · ¿Descargar '+n+' fotos en ZIP?'))await zipField07()
 };
 counts07();

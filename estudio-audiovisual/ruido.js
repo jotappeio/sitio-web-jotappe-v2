@@ -11,16 +11,16 @@ const css=document.createElement('style');css.textContent=`
 `;document.head.append(css);
 panel.id='jpNoise';panel.className='panel';
 panel.innerHTML=`<summary>Reducción de ruido · <span id="nrBadge">Sin aplicar</span></summary>
-<p>Elige una intensidad. Auto mide cada foto y conserva tus ajustes de luz y color.</p>
-<div class="row"><select id="nrLevel" aria-label="Intensidad automática"><option value=".75">Suave</option><option value="1" selected>Equilibrada</option><option value="1.55">Intensa</option><option value="2.2">Máxima</option></select><button id="nrOne" class="primary">Auto en esta foto</button><button id="nrBatch">Auto en selección</button><button id="nrStop" hidden>Detener</button></div>
+<p>Elige la intensidad y luego indica qué fotos quieres corregir. Se mide el ruido de cada una por separado.</p>
+<div class="row"><select id="nrLevel" aria-label="Intensidad automática"><option value=".75">Suave</option><option value="1" selected>Equilibrada</option><option value="1.55">Intensa</option><option value="2.2">Máxima</option></select><button id="nrOne" class="primary">Reducir en esta foto</button><button id="nrBatch">Reducir en las marcadas</button><button id="nrStop" hidden>Detener</button></div>
 <p id="nrState" role="status"></p>
 <div id="nrSliders"></div>
-<div class="row"><button id="nrOff">Quitar reducción</button><button id="nrUndo">Deshacer lote de ruido</button></div>
+<div class="row"><button id="nrOff">Quitar reducción de esta foto</button><button id="nrUndo">Deshacer última corrección en grupo</button></div>
 <p class="small">Lupa 1:1 · Toca la foto principal para elegir una zona. Arrastra en la lupa para recorrerla. La vista general es aproximada.</p>
 <div id="nrZoom"><div>Sin reducción<canvas id="nrLeft"></canvas></div><div>Con reducción<canvas id="nrRight"></canvas></div></div>
-<p class="small">Revisa ojos, pelo y números del dorsal. Si pierden textura, sube «Proteger detalle» o baja «Grano». En CR2 se procesa el JPEG incrustado.</p>`;
+<p class="small">Revisa ojos, pelo y números del dorsal. Si pierden textura, sube «Conservar detalle» o baja «Grano». En CR2 se procesa el JPEG incrustado.</p>`;
 $('photoCanvas').parentElement.after(panel);
-const params={nrY:'Grano · luminancia',nrC:'Manchas de color',nrD:'Proteger detalle'};
+const params={nrY:'Grano claro y oscuro',nrC:'Manchas de color',nrD:'Conservar detalle'};
 const clean=cleanEdit05;
 cleanEdit05=function(e){const out=clean(e);for(const k in params)if(Number.isFinite(e?.[k]))out[k]=Math.max(0,Math.min(100,e[k]));return out};
 const clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
@@ -126,7 +126,7 @@ function refresh(){
  for(const k in params){$(k).value=e[k]??(k==='nrD'?50:0);$(k+'Out').textContent=$(k).value}
  $('nrBadge').textContent=e.nrY||e.nrC?'Grano '+(e.nrY||0)+' · Color '+(e.nrC||0):'Sin aplicar';
  $('nrUndo').disabled=!last.length;
- $('nrBatch').textContent='Auto en selección ('+selected07().length+')';
+ $('nrBatch').textContent='Reducir en las marcadas ('+selected07().length+')';
  clearTimeout(timer);timer=setTimeout(zoom,60)
 }
 const redraw=drawEditor;drawEditor=function(){refresh();return redraw()};

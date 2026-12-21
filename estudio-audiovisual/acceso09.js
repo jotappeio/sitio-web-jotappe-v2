@@ -80,7 +80,7 @@ async function start(){
  localStorage.removeItem('jpDirty09')}
  localStorage.setItem('jpRev09',rev);last=keep&&(!rev||old!==String(rev)||localStorage.getItem('jpDirty09'))?'':snapshot();
  id('gate09').remove();document.body.append(id('workspace09').content);
- await load('app.js');await load('campo07.js');await load('ruido.js');
+ await load('app.js');await load('campo07.js');await load('ruido.js');await load('terreno.js').catch(()=>toast('No cargó el diagnóstico. Recarga para reintentar.'));
  const lessonList=id('lessonCards');
  function tidy(){for(const el of lessonList.querySelectorAll('.small'))if(el.textContent.startsWith('Lección ·'))el.hidden=true}
  new MutationObserver(tidy).observe(lessonList,{childList:true});tidy();

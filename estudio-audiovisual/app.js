@@ -271,6 +271,25 @@ const show06=show;show=function(id){show06(id);if(id==='production06')renderProd
 const rawExt07=/\.(cr2|cr3|arw|nef|nrw|dng|raf|rw2|orf)$/i;
 const pairKey07=f=>(f.webkitRelativePath||f.name).replace(/\.[^.]+$/,'').toLowerCase();
 let rawFiles07=new Map(),importBusy07=false;
+// CR2 sensor strips also start with JPEG SOI. Only accept displayable 8-bit frames.
+function previewFrame07(b,start,length){
+ const end=start+length;
+ if(length<12||start<0||end>b.length||b[start]!==255||b[start+1]!==216)return null;
+ let p=start+2;
+ while(p+4<end&&b[p]===255){
+  while(p<end&&b[p]===255)p++;
+  if(p+3>=end)return null;
+  const marker=b[p++],len=b[p]*256+b[p+1];
+  if(len<2||p+len>end||marker===218||marker===217)return null;
+  if(marker>=192&&marker<=207&&![196,200,204].includes(marker)){
+   if(![192,193,194].includes(marker)||len<11||b[p+2]!==8||![1,3].includes(b[p+7]))return null;
+   const h=b[p+3]*256+b[p+4],w=b[p+5]*256+b[p+6];
+   return w&&h?{start,length,area:w*h}:null
+  }
+  p+=len
+ }
+ return null
+}
 async function previewRaw07(f){
  if(!/\.cr2$/i.test(f.name))throw Error('RAW sin decodificador: '+f.name);
  let b=new Uint8Array(await f.arrayBuffer()),v=new DataView(b.buffer),little=b[0]===73&&b[1]===73;
@@ -280,7 +299,18 @@ async function previewRaw07(f){
  while(queue.length&&seen.size<64){let o=queue.shift();if(!o||seen.has(o)||o+2>b.length)continue;seen.add(o);let n=v.getUint16(o,little);if(n>2048||o+2+n*12+4>b.length)continue;let start=0,len=0,strip=0,bytes=0,compression=0;
  for(let i=0;i<n;i++){let p=o+2+i*12,tag=v.getUint16(p,little),type=v.getUint16(p+2,little),count=v.getUint32(p+4,little),val=type===3&&count===1?v.getUint16(p+8,little):v.getUint32(p+8,little);if(count===1){if(tag===513)start=val;if(tag===514)len=val;if(tag===273)strip=val;if(tag===279)bytes=val;if(tag===259)compression=val;if(tag===330||tag===34665)queue.push(val)}}
  if(start&&len)candidates.push([start,len]);if(compression===6||compression===7)candidates.push([strip,bytes]);queue.push(v.getUint32(o+2+n*12,little))}
- for(let [o,n] of candidates.sort((a,b)=>b[1]-a[1])){if(n<10000||o<0||o+n>b.length||b[o]!==255||b[o+1]!==216)continue;let blob=new Blob([b.subarray(o,o+n)],{type:'image/jpeg'}),url=URL.createObjectURL(blob);try{let im=new Image();await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=url});return new File([blob],f.name+'.preview.jpg',{type:'image/jpeg',lastModified:f.lastModified})}catch{}finally{URL.revokeObjectURL(url)}}
+ const frames=candidates.map(([o,n])=>previewFrame07(b,o,n)).filter(Boolean).sort((a,b)=>b.area-a.area);
+ for(const frame of frames){
+  const blob=new Blob([b.subarray(frame.start,frame.start+frame.length)],{type:'image/jpeg'});
+  const url=URL.createObjectURL(blob);
+  try{
+   const im=new Image();im.src=url;await im.decode();
+   const check=document.createElement('canvas');check.width=check.height=1;
+   const ctx=check.getContext('2d');ctx.drawImage(im,0,0,1,1);
+   if(!ctx.getImageData(0,0,1,1).data[3])continue;
+   return new File([blob],f.name+'.preview.jpg',{type:'image/jpeg',lastModified:f.lastModified})
+  }catch{}finally{URL.revokeObjectURL(url)}
+ }
  throw Error('No se encontró JPEG compatible en '+f.name)
 }
 const add07=addFiles;

@@ -156,6 +156,10 @@
       "destination": "/api/navarino?file=:path*"
     },
     {
+      "source": "/resultados/trail-running-extremo-2026",
+      "destination": "/pantalla-resultados?evento=trail-running-extremo-2026"
+    },
+    {
       "source": "/resultados/:slug",
       "destination": "/cronometraje?evento=:slug"
     }

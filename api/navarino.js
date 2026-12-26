@@ -41,6 +41,10 @@ module.exports=async(req,res)=>{
    }
    if(rows.length!==1||rows[0].mime!==mime)return res.status(404).end();
    res.setHeader('Content-Type',mime+'; charset=utf-8');
-   return res.status(200).send(rows[0].content);
+   let content=rows[0].content;
+   if(file==='index.html' && typeof content==='string' && /<\/head>/i.test(content)){
+     content=content.replace(/<\/head>/i,'<style>@media screen{body{background-color:#132327!important;color:#f5f8f6}body table{background:rgba(15,30,34,.88)!important;color:#fff}body table th{background:#20363b!important;color:#fff!important}body table td{border-bottom:1px solid rgba(255,255,255,.25)!important}body table tr:nth-child(even){background:rgba(255,255,255,.045)}body table td a{color:#fff}body table td button{color:inherit}body table td:last-child{font-variant-numeric:tabular-nums}body :is(h1,h2,h3){letter-spacing:-.025em}}</style></head>');
+   }
+   return res.status(200).send(content);
  }catch{return res.status(503).send('Vista temporalmente no disponible.');}
 };

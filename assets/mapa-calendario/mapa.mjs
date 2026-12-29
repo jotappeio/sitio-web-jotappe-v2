@@ -90,6 +90,11 @@ export async function createCalendarMap(fmt) {
       className: "calendar-map-label calendar-map-land-label", html: "Argentina", iconSize: [72, 18], iconAnchor: [36, 9],
     }) }),
   ]).addTo(map);
+  const cityLabels = L.layerGroup();
+  const cities = [[-18.48,-70.31,"Arica"],[-20.21,-70.15,"Iquique"],[-23.65,-70.4,"Antofagasta"],[-27.37,-70.33,"Copiapó"],[-29.9,-71.25,"La Serena"],[-33.04,-71.63,"Valparaíso"],[-33.45,-70.65,"Santiago"],[-34.17,-70.74,"Rancagua"],[-35.43,-71.66,"Talca"],[-36.61,-72.1,"Chillán"],[-36.83,-73.05,"Concepción"],[-38.74,-72.6,"Temuco"],[-39.81,-73.25,"Valdivia"],[-41.47,-72.94,"Puerto Montt"],[-45.57,-72.07,"Coyhaique"],[-53.16,-70.91,"Punta Arenas"]];
+  for (const [lat,lng,name] of cities) L.marker([lat,lng],{interactive:false,keyboard:false,icon:L.divIcon({className:"calendar-city-label",html:name,iconSize:[100,16],iconAnchor:[-19,8]})}).addTo(cityLabels);
+  const zones = {norte:[[-32,-75],[-17.4,-66]],centro:[[-36.5,-74],[-31.8,-69]],sur:[[-44,-76],[-36,-70]],austral:[[-56.1,-77],[-43.5,-66]]};
+  document.querySelectorAll("[data-map-zone]").forEach(button=>button.onclick=()=>{map.closePopup();map.fitBounds(zones[button.dataset.mapZone],{padding:[12,12],animate:false});});
   const markers = L.layerGroup().addTo(map);
   let sites = [];
 
@@ -142,6 +147,7 @@ export async function createCalendarMap(fmt) {
   }
 
   map.on("zoomend", () => {
+    if (map.getZoom() >= 5) cityLabels.addTo(map); else cityLabels.remove();
     if (map.getZoom() <= 5) labels.addTo(map);
     else labels.remove();
     renderMarkers();

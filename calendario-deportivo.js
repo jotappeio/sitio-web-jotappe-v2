@@ -8,7 +8,6 @@ const iso = (year, month, day) => String(year) + "-" + String(month + 1).padStar
 const monthEnd = (year, month) => new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
 const intersects = (event, start, end) => event.fecha.inicio <= end && event.fecha.fin >= start;
 
-const mapPanel = $("#calendar-map-panel");
 const sportSelect = $("#calendar-map-sport");
 let year = 2027;
 let month = 0;
@@ -71,12 +70,12 @@ function renderView() {
     sportSelect.dataset.options = JSON.stringify(sports);
     sportSelect.value = selectedSport;
   }
-  const shown = !mapPanel.hidden && selectedSport ? scoped.filter(event => event.tipo === selectedSport) : scoped;
-  if (!mapPanel.hidden) calendarMap?.update(shown);
+  const shown = selectedSport ? scoped.filter(event => event.tipo === selectedSport) : scoped;
+  calendarMap?.update(shown);
 
   const list = $("#events");
   list.replaceChildren();
-  if (mode !== "year" || !mapPanel.hidden) {
+  if (mode !== "year") {
     renderEntries(shown, list, "h3");
     return;
   }
@@ -123,11 +122,8 @@ function move(step) {
   draw();
 }
 
-function setView(showMap) {
-  mapPanel.hidden = !showMap;
-  $("#show-list").setAttribute("aria-pressed", String(!showMap));
-  $("#show-map").setAttribute("aria-pressed", String(showMap));
-  if (showMap && !calendarMap && !mapRequest) {
+function initMap() {
+  if (!calendarMap && !mapRequest) {
     $("#calendar-map-status").textContent = "Cargando mapa…";
     mapRequest = import("/assets/mapa-calendario/mapa.mjs")
       .then(module => module.createCalendarMap(fmt))
@@ -147,14 +143,13 @@ $("#prev").onclick = () => move(-1);
 $("#next").onclick = () => move(1);
 $("#all").onclick = () => { selected = null; mode = "year"; draw(); };
 $("#month-only").onclick = () => { selected = null; mode = "month"; draw(); };
-$("#show-list").onclick = () => setView(false);
-$("#show-map").onclick = () => setView(true);
 sportSelect.onchange = renderView;
 document.querySelectorAll("[data-year]").forEach(button => {
   button.onclick = () => { year = Number(button.dataset.year); selected = null; mode = "year"; draw(); };
 });
 
 draw();
+initMap();
 fetch("/calendario-eventos.json")
   .then(response => {
     if (!response.ok) throw new Error("Calendario no disponible");

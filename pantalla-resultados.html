@@ -33,4 +33,39 @@ body.alternative .event-actions a{min-height:44px}
 @media(max-width:600px){body.alternative>main{padding:16px 12px}html[data-public-theme] body.alternative .compact-results td{padding:12px 5px}body.alternative .event-banner img{max-height:135px}}
 }
 @media print{body.alternative::before{display:none}}
+
+/* Estándar editorial inspirado en Navarino: fotografía ambiental, consulta prioritaria. */
+@media screen {
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"]{--ink:#f0efeb;--muted:#d2d3cf;--accent:#d5e6d9;--line:#42494a;--panel:#171e20;--base:#101719}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"]::before{background:linear-gradient(90deg,#070d1094,#070d10d9 30% 70%,#070d1094),var(--alternative-photo,none) center/cover no-repeat}
+body.alternative[data-event-slug="trail-running-extremo-2026"]>main{background:rgba(10,15,17,.34);padding:clamp(14px,3vw,36px)}
+body.alternative[data-event-slug="trail-running-extremo-2026"] header h1{font:400 clamp(2rem,4vw,3.2rem)/1.15 Georgia,serif;letter-spacing:-.025em}
+body.alternative[data-event-slug="trail-running-extremo-2026"] h2{font:400 clamp(1.5rem,3vw,2rem)/1.2 Georgia,serif}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] #table-wrap{background:#11191c;border:1px solid var(--line)}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results{background:#11191c}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results thead th{background:#242d30!important;color:#edeae2;font-weight:600}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results .distance-divider th[data-distance-color]{background:#293234!important;color:#f0efeb;border-left:3px solid var(--dist-ink);padding:12px}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results td{padding:12px 10px;border-color:#ffffff20}
+body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results tbody tr:nth-child(even){background:#ffffff06}
+body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results tbody tr:hover{background:#ffffff13}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results .runner-link{font-size:1rem;font-weight:600}
+body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results td:last-child{font-size:1rem;font-weight:650}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .result-controls :is(input,select){background:#151d20;border-color:#536063;border-radius:2px}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .awards-list>h3{margin:32px 0 0;padding:14px 12px;text-align:center;background:#20282b;color:#f0efeb;border:0;border-top:1px solid #657174;font:400 clamp(1.15rem,2.5vw,1.6rem)/1.3 Georgia,serif}
+body.alternative[data-event-slug="trail-running-extremo-2026"] .awards-list .podium{margin:0 0 24px;padding:16px 12px 20px;background:#151d20;gap:12px;border-bottom:1px solid #42494a}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .awards-list .podium-athlete{color:#f0efeb}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .podium-athlete small{color:#d2d3cf}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .podium-athlete b{color:var(--medal)}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .awards-list .medal-1{--medal:#d6b47b;--medal-bg:#282720}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .awards-list .medal-2{--medal:#b6c0c4;--medal-bg:#252c30}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .awards-list .medal-3{--medal:#c18a65;--medal-bg:#2b2522}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .podium-step{background:var(--medal-bg);color:var(--medal);border-top:2px solid var(--medal)}
+@media(max-width:600px){
+body.alternative[data-event-slug="trail-running-extremo-2026"]>main{padding:14px 10px}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results td{padding:10px 5px}
+html[data-public-theme] body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results .runner-link{font-size:.9rem}
+body.alternative[data-event-slug="trail-running-extremo-2026"] .compact-results td:last-child{font-size:.82rem}
+body.alternative[data-event-slug="trail-running-extremo-2026"] .awards-list .podium{gap:5px;padding:12px 5px}
+}
+}
 </style></head><body class="alternative"><main><header><a href="/">JOTAPPE · CRONOMETRAJE</a><button type="button" id="theme-toggle" aria-label="Cambiar apariencia">Apariencia</button><h1>Resultados deportivos</h1><p>Consulta de resultados</p></header><h2 class="portal-heading">Resultados</h2><p id="message" role="status"></p><section id="content"></section></main></body></html>

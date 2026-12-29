@@ -56,9 +56,10 @@ function groupSites(sites, map) {
 }
 
 export async function createCalendarMap(fmt) {
-  const [places, borders] = await Promise.all([
+  const [places, borders, regions] = await Promise.all([
     readAsset("ubicaciones.json"),
     readAsset("territorio.json"),
+    readAsset("regiones.json").catch(()=>null),
     loadStyles(),
   ]);
 
@@ -73,7 +74,7 @@ export async function createCalendarMap(fmt) {
   L.control.zoom({ zoomInTitle: "Acercar", zoomOutTitle: "Alejar" }).addTo(map);
   L.control.attribution({ prefix: false }).addAttribution(
     '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · ' +
-    '<a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames CC BY 4.0</a>'
+    '<a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames CC BY 4.0</a> · <a href="https://github.com/caracena/chile-geojson" target="_blank" rel="noopener noreferrer">Límites regionales</a>'
   ).addTo(map);
   L.geoJSON(borders, {
     interactive: false,
@@ -90,9 +91,26 @@ export async function createCalendarMap(fmt) {
       className: "calendar-map-label calendar-map-land-label", html: "Argentina", iconSize: [72, 18], iconAnchor: [36, 9],
     }) }),
   ]).addTo(map);
-  const cityLabels = L.layerGroup();
-  const cities = [[-18.48,-70.31,"Arica"],[-20.21,-70.15,"Iquique"],[-23.65,-70.4,"Antofagasta"],[-27.37,-70.33,"Copiapó"],[-29.9,-71.25,"La Serena"],[-33.04,-71.63,"Valparaíso"],[-33.45,-70.65,"Santiago"],[-34.17,-70.74,"Rancagua"],[-35.43,-71.66,"Talca"],[-36.61,-72.1,"Chillán"],[-36.83,-73.05,"Concepción"],[-38.74,-72.6,"Temuco"],[-39.81,-73.25,"Valdivia"],[-41.47,-72.94,"Puerto Montt"],[-45.57,-72.07,"Coyhaique"],[-53.16,-70.91,"Punta Arenas"]];
-  for (const [lat,lng,name] of cities) L.marker([lat,lng],{interactive:false,keyboard:false,icon:L.divIcon({className:"calendar-city-label",html:name,iconSize:[100,16],iconAnchor:[-19,8]})}).addTo(cityLabels);
+  if(regions) L.geoJSON(regions,{interactive:false,style:{fill:false,color:"#e4ddc0",weight:0.8,opacity:0.65}}).addTo(map);
+  const geoLabels = L.layerGroup().addTo(map);
+  const regionalNames = [[-18.3,-69.5,"Arica y Parinacota"],[-20.2,-69.4,"Tarapacá"],[-23.5,-68.8,"Antofagasta"],[-27.2,-69.8,"Atacama"],[-30.5,-70.5,"Coquimbo"],[-32.6,-70.8,"Valparaíso"],[-33.5,-70.3,"Metropolitana"],[-34.5,-70.7,"O’Higgins"],[-35.5,-71,"Maule"],[-36.6,-71.5,"Ñuble"],[-37.5,-72,"Biobío"],[-38.7,-72,"La Araucanía"],[-39.9,-72.3,"Los Ríos"],[-42,-72.3,"Los Lagos"],[-46,-72.5,"Aysén"],[-52,-72,"Magallanes"]];
+  function renderGeoLabels(){
+    geoLabels.clearLayers();
+    const zoom=map.getZoom(), size=map.getSize(), occupied=[];
+    for(const group of groupSites(sites,map)){const p=map.latLngToContainerPoint(group.sites[0].point);occupied.push([p.x-19,p.y-19,p.x+19,p.y+19]);}
+    const add=(point,name,local)=>{
+      const p=map.latLngToContainerPoint(point),w=Math.min(180,Math.max(35,name.length*6.1)),h=15;
+      for(const [dx,dy] of [[22,0],[-w-22,0],[-w/2,-28],[-w/2,22]]){
+        const b=[p.x+dx,p.y+dy,p.x+dx+w,p.y+dy+h];
+        if(b[0]<3||b[1]<3||b[2]>size.x-3||b[3]>size.y-3||occupied.some(a=>b[0]<a[2]&&b[2]>a[0]&&b[1]<a[3]&&b[3]>a[1]))continue;
+        const span=document.createElement("span");span.textContent=name;
+        L.marker(point,{interactive:false,keyboard:false,zIndexOffset:-1000,icon:L.divIcon({className:local?"calendar-local-label":"calendar-region-label",html:span,iconSize:[w,h],iconAnchor:[-dx,-dy]})}).addTo(geoLabels);
+        occupied.push(b);break;
+      }
+    };
+    if(zoom>=6) for(const site of sites){const name=site.events[0].localidad; if(name)add(site.point,name,true);}
+    if(zoom<8) for(const [lat,lng,name] of regionalNames)add([lat,lng],name,false);
+  }
   const zones = {norte:[[-32,-75],[-17.4,-66]],centro:[[-36.5,-74],[-31.8,-69]],sur:[[-44,-76],[-36,-70]],austral:[[-56.1,-77],[-43.5,-66]]};
   document.querySelectorAll("[data-map-zone]").forEach(button=>button.onclick=()=>{map.closePopup();map.fitBounds(zones[button.dataset.mapZone],{padding:[12,12],animate:false});});
   const markers = L.layerGroup().addTo(map);
@@ -144,14 +162,17 @@ export async function createCalendarMap(fmt) {
     if (!group.length) group = sites;
     map.fitBounds(group.length ? group.map(site => site.point) : countryBounds, padding);
     renderMarkers();
+    renderGeoLabels();
   }
 
   map.on("zoomend", () => {
-    if (map.getZoom() >= 5) cityLabels.addTo(map); else cityLabels.remove();
+    
     if (map.getZoom() <= 5) labels.addTo(map);
     else labels.remove();
     renderMarkers();
+    renderGeoLabels();
   });
+  map.on("moveend resize",renderGeoLabels);
   fitButton.onclick = () => fitSites();
   islandButton.onclick = () => fitSites(sites.filter(site => isRapaNui(site.point)));
   const sizeObserver = new ResizeObserver(() => {

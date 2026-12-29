@@ -1,0 +1,164 @@
+body.calendar-space .calendar-views {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 13px 0 10px;
+}
+body.calendar-space .calendar-views button,
+body.calendar-space .calendar-map-tools button {
+  padding: 7px 14px;
+  font-size: .92rem;
+  font-weight: 600;
+}
+body.calendar-space .calendar-views button[aria-pressed="true"] {
+  background: #e3d9ad;
+  border-color: #e3d9ad;
+  color: #253328;
+}
+body.calendar-space .calendar-entry-title {
+  margin: 4px 0;
+  color: #fffbed;
+  font-family: inherit;
+  font-size: clamp(1.08rem, 2vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.calendar-map-panel {
+  --map-sand: #e3d9ad;
+  --map-ink: #233a31;
+  --map-line: #889b83;
+  --map-control: #304339;
+  padding: 9px 0 13px;
+  margin: 0 0 12px;
+  border-bottom: 1px solid var(--map-line);
+}
+.calendar-map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.calendar-map-tools label {
+  display: grid;
+  min-width: 0;
+  font-size: .85rem;
+  font-weight: 650;
+  gap: 3px;
+}
+.calendar-map-tools select {
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--map-line);
+  border-radius: 0;
+  padding: 5px 10px;
+  background: var(--map-control);
+  color: #fffbed;
+  font: inherit;
+}
+.calendar-map-tools select:focus-visible {
+  outline: 3px solid var(--map-sand);
+  outline-offset: 3px;
+}
+.calendar-map-panel .calendar-map {
+  height: clamp(370px, 53vh, 540px);
+  background: #263d39;
+  border: 1px solid var(--map-line);
+  z-index: 0;
+}
+.calendar-map-panel .calendar-map-neighbor {
+  fill: #70785f;
+  fill-opacity: .87;
+  stroke: #a0a189;
+  stroke-width: .8;
+}
+.calendar-map-panel .calendar-map-chile {
+  fill: #b4b196;
+  fill-opacity: 1;
+  stroke: #d1c8aa;
+  stroke-width: 1;
+}
+.calendar-map-panel .calendar-pin {
+  display: grid;
+  place-items: center;
+  border: 2px solid #465544;
+  border-radius: 50%;
+  background: var(--map-sand);
+  color: #1d342b;
+  font: 800 .83rem/1 system-ui, sans-serif;
+  box-shadow: 0 2px 5px #101f1bac;
+}
+.calendar-map-panel .calendar-pin:hover,
+.calendar-map-panel .calendar-pin:focus-visible {
+  background: #fff0bb;
+  outline: 2px solid #fff5d7;
+  outline-offset: 2px;
+  z-index: 1000 !important;
+}
+body.calendar-space .calendar-map-panel .leaflet-bar a {
+  color: #fffbed;
+  background: var(--map-control);
+  border-color: var(--map-line);
+  font-size: 1.2rem;
+}
+body.calendar-space .calendar-map-panel .leaflet-bar a:hover {
+  color: var(--map-ink);
+  background: var(--map-sand);
+}
+body.calendar-space .calendar-map-panel .leaflet-control-attribution {
+  background: #263a31;
+  color: #f3f1e7;
+}
+body.calendar-space .calendar-map-panel .leaflet-control-attribution a {
+  font-weight: 500;
+  text-decoration: underline;
+}
+.calendar-map-label {
+  color: #ccd2c1;
+  font: 650 10px/18px system-ui, sans-serif;
+  text-align: center;
+  letter-spacing: .07em;
+  pointer-events: none;
+}
+.calendar-map-land-label { color: #f3f1e7; }
+.calendar-map-panel .leaflet-control-scale-line {
+  background: #263a31;
+  color: #f3f1e7;
+  text-shadow: none;
+  border-color: var(--map-line);
+}
+.calendar-map-panel .leaflet-popup-content-wrapper,
+.calendar-map-panel .leaflet-popup-tip {
+  background: #f2ecd8;
+  color: var(--map-ink);
+  border-radius: 0;
+}
+body.calendar-space .calendar-map-panel .leaflet-popup-content a,
+body.calendar-space .calendar-map-panel a.leaflet-popup-close-button {
+  color: #284c3c;
+}
+.calendar-popup-count {
+  display: block;
+  padding-bottom: 6px;
+  color: #415344;
+}
+.calendar-popup-item {
+  margin: 0 0 8px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid #c4c4ab;
+}
+body.calendar-space .calendar-popup-item p {
+  margin: 3px 0;
+  color: #415344;
+  font: inherit;
+}
+body.calendar-space #calendar-map-status,
+body.calendar-space .calendar-map-note {
+  margin: 7px 0 0;
+  color: #e5e8db;
+  font-size: .85rem;
+}
+@media (max-width: 760px) {
+  .calendar-map-panel .calendar-map { height: 390px; height: clamp(350px, 57svh, 460px); }
+}

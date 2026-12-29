@@ -138,3 +138,19 @@ html[data-public-theme] body.timing-space.event-view[data-event-slug="trail-runn
 html[data-public-theme] body.timing-space.event-view[data-event-slug="trail-running-extremo-2026"] .podium-athlete small{font-size:.7rem}
 }
 }
+
+/* Segundo ajuste: separar el plano fotográfico del plano informativo. */
+@media screen {
+html[data-public-theme] body.timing-space.event-view[data-event-slug="trail-running-extremo-2026"] {
+ --surface:rgba(35,47,53,.98);--awards-panel:#26353c;--panel:#29383e;
+}
+html[data-public-theme="dark"] body.timing-space.event-view[data-event-slug="trail-running-extremo-2026"] {
+ --surface:rgba(24,35,41,.98);--awards-panel:#202d33;--panel:#202d33;
+}
+html[data-public-theme] body.timing-space.event-view[data-event-slug="trail-running-extremo-2026"] >main{
+ background:var(--surface);
+}
+html[data-public-theme] body.timing-space.event-view[data-event-slug="trail-running-extremo-2026"] .awards-list .podium{
+ background:var(--awards-panel);
+}
+}

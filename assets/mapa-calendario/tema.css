@@ -159,3 +159,5 @@ body.calendar-space .calendar-sidebar .calendar-map { height: clamp(400px, 56vh,
 @media(max-width:760px){body.calendar-space .calendar-sidebar .calendar-map { height: clamp(350px, 55svh, 460px); }}
 
 .calendar-map-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0 0 9px}.calendar-map-zones button{font-size:.85rem;min-height:36px}.calendar-map-tools label{flex:1 1 100%;}.calendar-city-label{font:650 11px/16px system-ui,sans-serif;color:#fffbed;text-shadow:0 1px 3px #172b24,1px 0 2px #172b24;white-space:nowrap;pointer-events:none}.calendar-map-tools select{width:100%;}
+
+.calendar-region-label,.calendar-local-label{font:600 10px/15px system-ui,sans-serif;white-space:nowrap;pointer-events:none;color:#fffbed;text-shadow:0 1px 3px #172b24,1px 0 2px #172b24}.calendar-region-label{color:#e2e5d3;font-weight:500}.calendar-local-label{font-weight:650}

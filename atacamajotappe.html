@@ -125,3 +125,16 @@ const oldMechanics82=mechanics81;mechanics81=function(){oldMechanics82();v.inser
 </script>
 
 <script>if(location.protocol!=='file:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('/atacamajotappe-offline.js',{scope:'/atacamajotappe'})</script>
+
+<style>
+@media (max-width:700px) {
+  .layout8,.uxlayout { grid-template-columns:minmax(0,1fr); }
+  .layout8 > *, .uxlayout > *, .weather8 > *, .line8 > * { min-width:0; overflow-wrap:anywhere; }
+  #map81 { max-width:100%; box-sizing:border-box; }
+  #nav7 { padding-bottom:calc(8px + env(safe-area-inset-bottom)); }
+  #nav7 button { overflow-wrap:anywhere; min-height:44px; }
+  body { padding-bottom:calc(125px + env(safe-area-inset-bottom)); }
+  header select { margin-right:8px; }
+  button + button[style*="width: 100%"] { margin-top:6px; }
+}
+</style>

@@ -1,5 +1,5 @@
 const page = new URL(self.registration.scope).pathname;
-const cacheName = 'pub002-mobile-' + page;
+const cacheName = 'pub002-oxygen-' + page;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.add(new Request(page, {cache:'reload'}))));
 });

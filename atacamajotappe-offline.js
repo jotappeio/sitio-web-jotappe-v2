@@ -1,5 +1,5 @@
 const page = new URL(self.registration.scope).pathname;
-const cacheName = 'atacama-v84-' + page;
+const cacheName = 'atacama-v84-lang-' + page;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.add(new Request(page, {cache:'reload'}))));
 });
